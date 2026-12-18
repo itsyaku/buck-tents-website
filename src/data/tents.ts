@@ -180,7 +180,6 @@ export const tents: Tent[] = [
       },
     ],
     price: { base: 112500, roofWalls: 135800, liner: 28800 },
-    bestseller: true,
   },
   {
     slug: 'robertson-safari-tent',
@@ -237,6 +236,7 @@ export const tents: Tent[] = [
     video: { id: 'OFMr7p9_z08', title: 'Robertson safari tent walkthrough', poster: '2509-play-vid-robertson.webp' },
     hotTubNote: 'Make the Robertson unforgettable with a private wood-fired hot tub on the deck.',
     price: { base: 213125, roofWalls: 178000, liner: 32400 },
+    bestseller: true,
   },
   {
     slug: 'montagu-safari-tent',
@@ -590,7 +590,7 @@ export const techSpecs = [
 export const process = [
   { title: 'Discovery & vision', text: 'We dive deep into your goals, land and target guest experience to define a concept that is uniquely yours.' },
   { title: 'Site analysis & strategy', text: 'We assess terrain, climate and layout so your tents are positioned for maximum views, durability and guest appeal.' },
-  { title: 'Concept & 3D design', text: 'Receive detailed 3D renders and layouts that bring your glamping vision to life — before a single material is cut.' },
+  { title: 'Concept & Design', text: 'Receive a plan with your unique layout of the tent and deck.' },
   { title: 'Precision engineering', text: 'From structural integrity to material selection, every component is designed for strength, longevity and luxury.' },
   { title: 'Expert craftsmanship', text: 'Your tent is built by experienced artisans using premium materials, with strict quality control at every stage.' },
   { title: 'Delivery, installation & launch', text: 'We handle logistics and guide installation, so your project launches smoothly, on time and guest-ready.' },

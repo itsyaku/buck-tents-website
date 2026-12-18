@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import Gallery from '../../components/Gallery.astro';
 import Cta from '../../components/Cta.astro';
+import { site } from '../../data/site';
 import { photo } from '../../lib/photos';
 
 const specs = [
@@ -20,8 +21,19 @@ const specs = [
   ['Heater', '2.5 mm stainless steel'],
   ['Bath colour', 'Pebble grey'],
 ];
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: 'Wood-fired snorkel hot tub',
+  description: 'Wood-fired snorkel hot tub for safari lodge tents and glamping decks: marine-grade fibreglass bath, seats 3 to 5, 850 litres, heats in 60 to 120 minutes.',
+  category: 'Wood-fired hot tub',
+  url: `${site.url}/lodge-tents/hot-tubs/`,
+  brand: { '@type': 'Brand', name: site.name },
+  isAccessoryOrSparePartFor: { '@type': 'Product', name: 'Buck Tents safari lodge tents', url: `${site.url}/lodge-tents/` },
+  additionalProperty: specs.map(([name, value]) => ({ '@type': 'PropertyValue', name, value })),
+};
 ---
-<Base title="Wood-Fired Hot Tubs for Glamping Tents" description="Wood-fired snorkel hot tubs for safari lodge tents: marine-grade fibreglass, seats 3–5, 850 litres, heats in 60–120 minutes. Handmade in South Africa and supplied by Buck Tents." image={photo('2412-glamping-safari-tents-hot-tubs-6.webp')}>
+<Base title="Wood-Fired Hot Tubs for Glamping Tents" description="Wood-fired snorkel hot tubs for safari lodge tents: marine-grade fibreglass, seats 3–5, 850 litres, heats in 60–120 minutes. Supplied by Buck Tents." image={photo('2412-glamping-safari-tents-hot-tubs-6.webp')} ogType="product" schema={schema}>
   <PageHero
     eyebrow="Add-ons"
     title="Wood-fired hot tubs, for a touch of <em>rustic elegance.</em>"

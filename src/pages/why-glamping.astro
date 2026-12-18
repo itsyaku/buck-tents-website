@@ -4,9 +4,28 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Cta from '../components/Cta.astro';
 import { glampingReasons } from '../data/content';
+import { site } from '../data/site';
 import { photo } from '../lib/photos';
+const url = `${site.url}/why-glamping/`;
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Why glamping? Eight reasons to add safari tents to your property',
+  description: 'Eight reasons to enter the glamping market, from a fast-growing hospitality sector to long-lasting assets and easy marketing.',
+  url,
+  mainEntityOfPage: url,
+  inLanguage: 'en-ZA',
+  author: { '@id': `${site.url}/#organization` },
+  publisher: { '@id': `${site.url}/#organization` },
+  about: ['Glamping', 'Safari lodge tents', 'Hospitality investment'],
+  hasPart: {
+    '@type': 'ItemList',
+    name: 'Eight reasons to venture into glamping',
+    itemListElement: glampingReasons.map((r, i) => ({ '@type': 'ListItem', position: i + 1, name: r.title, description: r.text })),
+  },
+};
 ---
-<Base title="Why Glamping? Eight Reasons to Add Safari Tents to Your Property" description="Eight compelling reasons to enter the glamping market: a fast-growing hospitality sector, long-lasting assets, broad guest appeal, low environmental impact and easy marketing." image={photo('2509-buck-tents-remote-lodge.webp')}>
+<Base title="Why Glamping? 8 Reasons to Add Safari Tents" description="Eight reasons to enter the glamping market: a fast-growing sector, long-lasting assets, broad guest appeal, low environmental impact and easy marketing." image={photo('2509-buck-tents-remote-lodge.webp')} ogType="article" schema={schema}>
   <PageHero
     eyebrow="Why glamping"
     title="Eight compelling reasons to venture into the world of <em>glamping.</em>"

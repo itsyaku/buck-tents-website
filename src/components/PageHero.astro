@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { photo } from '../lib/photos';
+import { site } from '../data/site';
 interface Props {
   eyebrow?: string;
   title: string;
@@ -11,7 +12,19 @@ interface Props {
   crumbs?: { label: string; href?: string }[];
 }
 const { eyebrow, title, lede, image, alt = '', position = 'center', crumbs = [] } = Astro.props;
+// Breadcrumb structured data, built from the same crumbs the visitor sees.
+const crumbSchema = crumbs.length > 0 && {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [{ label: 'Home', href: '/' }, ...crumbs].map((c, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: c.label,
+    item: new URL(c.href ?? Astro.url.pathname, site.url).href,
+  })),
+};
 ---
+{crumbSchema && <script type="application/ld+json" set:html={JSON.stringify(crumbSchema)} />}
 <section class:list={['page-hero', { 'page-hero--plain': !image }]}>
   {image && (
     <div class="page-hero__img">

@@ -47,18 +47,28 @@ const schema = [
     additionalProperty: tent.dims.map((d) => ({ '@type': 'PropertyValue', name: d.label, value: d.value })),
     ...(tent.price?.flat ? { offers: { '@type': 'Offer', price: tent.price.flat, priceCurrency: 'ZAR', availability: 'https://schema.org/InStock', url } } : {}),
   },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: site.url },
-      { '@type': 'ListItem', position: 2, name: 'Our tents', item: `${site.url}/lodge-tents/` },
-      { '@type': 'ListItem', position: 3, name: tent.fullName, item: url },
-    ],
-  },
 ];
+
+// Search engines show about 155 characters, so use the longest version of the description that fits.
+const sleeps = tent.capacity ? `, ${tent.capacity.toLowerCase()}` : '';
+const description = [
+  `${tent.summary} ${tent.footprint}${sleeps}. Handcrafted by Buck Tents in South Africa.`,
+  `${tent.summary} ${tent.footprint}${sleeps}.`,
+  tent.summary,
+].find((d) => d.length <= 158) ?? `${tent.summary.slice(0, 154).replace(/\s+\S*$/, '')}…`;
+
+// "In short": one plain sentence of facts near the top of the page, easy for search engines and AI assistants to quote.
+const list = (s: string) => s.split(' · ').map((x) => x.toLowerCase()).join(', ').replace(/, ([^,]*)$/, ' or $1');
+const kind = tent.slug.includes('bow') ? 'canvas bow tent' : 'safari lodge tent';
+const [size, extra] = tent.footprint.split(' + '); // e.g. "5 × 11 m + 2 wings"
+const capacityText = tent.capacity && (/^sleeps /i.test(tent.capacity) ? tent.capacity.toLowerCase() : `sleeps ${tent.capacity.replace(' – ', ' to ')}`);
+const inShort = [
+  `The ${tent.fullName} is a ${size} ${kind}${extra ? ` with ${extra}` : ''}${capacityText ? ` that ${capacityText}` : ''}, designed and handcrafted by Buck Tents in Mossel Bay, South Africa.`,
+  tent.idealUse && `Best suited to: ${list(tent.idealUse)}.`,
+  tent.setup && `On-site setup takes about ${tent.setup}.`,
+].filter(Boolean).join(' ');
 ---
-<Base title={`${tent.fullName} — ${tent.footprint} | Buck Tents`} description={`${tent.summary} ${tent.footprint}${tent.capacity ? `, ${tent.capacity.toLowerCase()}` : ''}. Handcrafted by Buck Tents in South Africa.`} image={photo(tent.hero)} schema={schema}>
+<Base title={`${tent.fullName} — ${tent.footprint} | Buck Tents`} description={description} image={photo(tent.hero)} imageAlt={tent.heroAlt} ogType="product" schema={schema}>
   <PageHero
     eyebrow={groups[tent.group].label}
     title={tent.fullName}
@@ -77,6 +87,7 @@ const schema = [
     <div class="wrap overview">
       <div class="prose" data-reveal>
         <p class="eyebrow">Description</p>
+        <p class="in-short"><strong>In short</strong>{inShort}</p>
         <p class="lede" style="margin-bottom:2rem">{tent.summary}</p>
         {tent.body.map((b) => (
           <>
@@ -196,6 +207,8 @@ const schema = [
 </Base>
 
 <style>
+  .in-short { margin: 0 0 1.75rem; padding: 1rem 0 1rem 1.25rem; border-left: 2px solid var(--brass); color: var(--text); font-size: 0.95rem; line-height: 1.7; max-width: 40em; }
+  .in-short strong { display: block; margin-bottom: 0.2rem; font-family: var(--font-display); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--olive); }
   .overview { display: grid; gap: clamp(2.5rem, 6vw, 6rem); align-items: start; }
   @media (min-width: 960px) { .overview { grid-template-columns: minmax(0, 1.35fr) minmax(19rem, 0.85fr); } .aside { position: sticky; top: calc(var(--header-h) + 2rem); } }
   .aside__card { border: 1px solid var(--line-strong); padding: clamp(1.5rem, 3vw, 2.25rem); background: var(--paper); }

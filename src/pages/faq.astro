@@ -10,7 +10,7 @@ const schema = {
   mainEntity: faqGroups.flatMap((g) => g.items).map((it) => ({ '@type': 'Question', name: it.q, acceptedAnswer: { '@type': 'Answer', text: it.a } })),
 };
 ---
-<Base title="Safari Tent FAQ: Canvas, Lifespan, Bases, Pricing & Delivery" description="Answers to common questions about Buck Tents safari lodge tents: canvas specifications, 30+ year lifespan, base requirements, customisation, turnkey installation, pricing and international delivery." schema={schema}>
+<Base title="Safari Tent FAQ: Canvas, Pricing & Delivery" description="Safari lodge tent questions answered: canvas specs, 30+ year lifespan, bases, customisation, turnkey installation, pricing and international delivery." schema={schema}>
   <PageHero eyebrow="Frequently asked questions" title="Common questions, <em>answered.</em>" lede="Everything lodge owners ask us before they commit — from canvas and lifespan to bases, delivery and pricing." crumbs={[{ label: 'FAQ' }]} />
 
   <section class="section">

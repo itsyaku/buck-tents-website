@@ -35,6 +35,13 @@ export const site = {
    * see .env.example. FORM_TO defaults to the Creative Africa test inbox until launch.
    */
   formEndpoint: '/api/enquiry/',
+  /**
+   * Google Tag Manager container (the one the WordPress site used). It holds GA4 (G-X0TBW2MG9N,
+   * property 465915824) and Google Ads (AW-16815321230). It only loads on these hosts, so testing on
+   * buck-tents.vercel.app or localhost doesn't skew the data; add ?gtm_debug to a test URL to load it anyway.
+   */
+  gtmId: 'GTM-NLQBRVG5',
+  liveHosts: ['www.bucktents.co.za', 'bucktents.co.za'],
   videos: {
     documentary: 'w1dd5n6LhEQ',
     tentsOverview: 'YRH7KWjvtOo',
@@ -42,6 +49,24 @@ export const site = {
     outeniqua: 'PIbvNN463Io',
     robertsonShort: 'OFMr7p9_z08',
   },
+  /** Upload date and length of each YouTube video, for VideoObject structured data (read from YouTube, 18 Dec 2026). */
+  videoMeta: {
+    w1dd5n6LhEQ: { uploadDate: '2025-09-17T03:22:22-07:00', duration: 'PT3M3S' },
+    YRH7KWjvtOo: { uploadDate: '2025-09-09T02:33:21-07:00', duration: 'PT0M55S' },
+    yUowOhs8Akc: { uploadDate: '2024-08-20T00:32:18-07:00', duration: 'PT0M12S' },
+    PIbvNN463Io: { uploadDate: '2024-08-20T01:58:37-07:00', duration: 'PT3M52S' },
+    OFMr7p9_z08: { uploadDate: '2025-09-09T00:55:43-07:00', duration: 'PT0M56S' },
+  } as Record<string, { uploadDate: string; duration: string }>,
+  /** What Buck Tents makes and knows, for structured data and llms.txt. */
+  expertise: [
+    'Safari lodge tents',
+    'Glamping tents',
+    'Canvas tent manufacturing',
+    'Glamping resort design',
+    'Turnkey tent installation',
+    'Wood-fired hot tubs',
+    'Canvas outdoor blinds',
+  ],
 };
 
 export const nav = [

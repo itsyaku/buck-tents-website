@@ -6,9 +6,19 @@ import Icon from '../components/Icon.astro';
 import Cta from '../components/Cta.astro';
 import { testimonials } from '../data/content';
 import { photo } from '../lib/photos';
+import { site } from '../data/site';
 const lead = testimonials[0];
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: 'About Buck Tents',
+  url: `${site.url}/about-buck-tents/`,
+  inLanguage: 'en-ZA',
+  about: { '@id': `${site.url}/#organization` },
+  mainEntity: { '@id': `${site.url}/#organization` },
+};
 ---
-<Base title="About Buck Tents: A Family of Canvas Craftsmen in Mossel Bay" description="Buck Tents is a family-run manufacturer of luxury safari lodge tents in Mossel Bay, South Africa. Quality over quantity, and a return to excellence in textile manufacturing." image={photo('2611-groep-familie-foto.webp')}>
+<Base title="About Buck Tents: A Family of Canvas Craftsmen in Mossel Bay" description="Family-run makers of luxury safari lodge tents in Mossel Bay, South Africa. Quality over quantity, and a return to excellence in textile manufacturing." image={photo('2611-groep-familie-foto.webp')} imageAlt="The Buck family in the Buck Tents workshop in Mossel Bay" schema={schema}>
   <PageHero
     eyebrow="About Buck Tents"
     title="Quality over quantity. A return to excellence in <em>textile manufacturing.</em>"

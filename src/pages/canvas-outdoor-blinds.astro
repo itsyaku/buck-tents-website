@@ -7,8 +7,22 @@ import EnquiryForm from '../components/EnquiryForm.astro';
 import { site } from '../data/site';
 import { photo } from '../lib/photos';
 const colours = ['Beige', 'Grey', 'Olive', 'Black', 'Charcoal', 'Rust', 'Navy'];
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Canvas outdoor blinds',
+  serviceType: 'Custom outdoor blinds, made and installed',
+  description: 'Custom ripstop canvas outdoor blinds for patios, braai areas, balconies and restaurant stoeps, made and installed by Buck Tents.',
+  url: `${site.url}/canvas-outdoor-blinds/`,
+  provider: { '@id': `${site.url}/#organization` },
+  areaServed: [
+    { '@type': 'City', name: 'Mossel Bay' },
+    { '@type': 'AdministrativeArea', name: 'Garden Route, Western Cape' },
+  ],
+  additionalProperty: { '@type': 'PropertyValue', name: 'Colours', value: colours.join(', ') },
+};
 ---
-<Base title="Canvas Outdoor Blinds in Mossel Bay & the Garden Route" description="Custom ripstop canvas outdoor blinds for patios, braai areas, balconies and restaurant stoeps. Supplied and installed by Buck Tents in Mossel Bay and surrounding areas." image={photo('2402-007.jpg')}>
+<Base title="Canvas Outdoor Blinds in Mossel Bay" description="Custom ripstop canvas outdoor blinds for patios, braai areas, balconies and restaurant stoeps. Made and installed by Buck Tents across the Garden Route." image={photo('2402-007.jpg')} schema={schema}>
   <PageHero
     eyebrow="Canvas outdoor blinds"
     title="Enjoy your stoep <em>in every season.</em>"

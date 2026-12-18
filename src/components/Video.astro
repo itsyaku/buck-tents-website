@@ -2,9 +2,25 @@
 import { Image } from 'astro:assets';
 import { photo } from '../lib/photos';
 import Icon from './Icon.astro';
-interface Props { id: string; title: string; poster: string; label?: string; note?: string }
-const { id, title, poster, label = 'Play film', note } = Astro.props;
+import { site } from '../data/site';
+interface Props { id: string; title: string; poster: string; label?: string; note?: string; description?: string }
+const { id, title, poster, label = 'Play film', note, description } = Astro.props;
+const meta = site.videoMeta[id];
+// Google needs an upload date for video results, so the schema is only emitted for videos listed in site.videoMeta.
+const videoSchema = meta && {
+  '@context': 'https://schema.org',
+  '@type': 'VideoObject',
+  name: title,
+  description: description ?? `${title}, by Buck Tents, makers of luxury safari lodge tents in Mossel Bay, South Africa.`,
+  thumbnailUrl: [`https://i.ytimg.com/vi/${id}/maxresdefault.jpg`, `https://i.ytimg.com/vi/${id}/hqdefault.jpg`],
+  uploadDate: meta.uploadDate,
+  duration: meta.duration,
+  embedUrl: `https://www.youtube.com/embed/${id}`,
+  contentUrl: `https://www.youtube.com/watch?v=${id}`,
+  publisher: { '@id': `${site.url}/#organization` },
+};
 ---
+{videoSchema && <script type="application/ld+json" set:html={JSON.stringify(videoSchema)} />}
 <button class="video" type="button" data-yt={id} data-title={title} aria-label={`Play video: ${title}`}>
   <Image src={photo(poster)} alt="" widths={[640, 960, 1440, 1920]} sizes="(min-width: 1400px) 1320px, 92vw" loading="lazy" />
   <span class="video__play"><i><Icon name="play" /></i><span>{label}{note && <small>{note}</small>}</span></span>

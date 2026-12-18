@@ -15,9 +15,9 @@ import { photo } from '../lib/photos';
 const featured = ['klein-karoo-safari-tent', 'robertson-safari-tent', 'montagu-safari-tent', 'wildernis-safari-tent', 'glentana-safari-tent', 'ruiterbosch-safari-tent'].map(getTent);
 const others = tents.filter((t) => !featured.includes(t));
 const [lead, ...rest] = testimonials;
-const schema = { '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: site.url };
+const schema = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${site.url}/#website`, name: site.name, url: site.url, inLanguage: 'en-ZA', publisher: { '@id': `${site.url}/#organization` } };
 ---
-<Base title="Buck Tents | Luxury Safari Lodge Tents, Handcrafted in South Africa" schema={schema}>
+<Base title="Buck Tents | Luxury Safari Lodge Tents Made in South Africa" description="Bespoke luxury safari lodge tents for glamping resorts, game lodges and private retreats worldwide. Designed, handcrafted and installed from Mossel Bay." schema={schema}>
   <!-- HERO -->
   <section class="hero">
     <div class="hero__stage">
@@ -161,13 +161,13 @@ const schema = { '@context': 'https://schema.org', '@type': 'WebSite', name: sit
         <div class="bento__card bento__card--olive" data-reveal style="--d:.12s">
           <h3>Bespoke Designs <em>Tailored to Your Brand</em></h3>
           <p>Every one of our tent designs starts as a blank canvas. You choose the deck shape, layout, and intended purpose, along with the roof and wall colours, flooring, entrance placement, and lighting—tailoring the overall feel to bring your unique vision and brand identity to life.</p>
-          <ul class="ticks"><li>UV-resistant custom colour matching to your brand</li><li>3D renders before any commitment</li><li>Interior fit-out design included</li></ul>
+          <ul class="ticks"><li>UV-resistant custom colour matching to your brand</li><li>Interior fit-out design included</li></ul>
         </div>
         <div class="bento__card bento__card--sand" data-reveal style="--d:.16s">
           <p class="bento__big">8–14<small>weeks</small></p>
           <h3>On time.</h3>
           <p>Carefully planned timelines mean you always know exactly where your project stands. We commit to a firm delivery date from day one and keep you informed with reliable weekly progress updates.</p>
-          <ul class="ticks"><li>Firm delivery date from day one</li><li>Weekly project updates</li><li>Rush options available</li></ul>
+          <ul class="ticks"><li>Firm delivery date from day one</li><li>Rush options available</li></ul>
           <TentLine class="bento__art" />
         </div>
       </div>

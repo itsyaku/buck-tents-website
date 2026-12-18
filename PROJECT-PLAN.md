@@ -154,6 +154,9 @@ These came from the current site. I kept them, but they contradict each other or
 - [ ] Add Blog back to the menu
 
 ### Phase 5 — SEO
+- [x] On-site pass (18 Dec 2026): titles ≤ 60 characters and descriptions ≤ 155 on every page; full Open Graph and Twitter tags (image size, alt text, type); share images sized to 1.91:1; robots `max-image-preview:large`; new default share image (HOOF FOTO)
+- [x] Structured data on every page: business profile (logo, contact point, specialities, tent catalogue), breadcrumbs from the page hero, Product (tents, hot tub), Service (blinds), Article (Why glamping), AboutPage, VideoObject for all 5 YouTube videos
+- [ ] Tent Product data has no price or reviews, so Google shows no rich results for it. Decide whether prices or verified reviews go public
 - [ ] Keyword map per page (safari tents, lodge tents, glamping tents, by use and by region)
 - [ ] Rewrite titles/descriptions against the keyword map
 - [ ] Internal linking between tents, uses and blog posts
@@ -162,11 +165,23 @@ These came from the current site. I kept them, but they contradict each other or
 - [ ] Google Business Profile check
 
 ### Phase 6 — GEO (AI recommendations)
-- [ ] Clear, quotable answer blocks on each tent page (size, sleeps, lifespan, price guidance)
+- [x] "In short" fact sentence on each tent page (size, sleeps, best suited to, setup time), built from the tent data
+- [ ] Add lifespan and price guidance to those answer blocks once confirmed
 - [ ] Use-case pages: spa tents, restaurant tents, family lodge tents, Airbnb glamping
 - [ ] Buyer guides: base requirements, cost drivers, lifespan and maintenance
-- [ ] `llms.txt` and a plain-text product summary
+- [x] `/llms.txt`, built from the site data (src/pages/llms.txt.ts). Verified facts only: no rating, project count, lead times or prices
+- [ ] Business facts for the structured data and llms.txt: founding year, founder(s), opening hours, countries delivered to
+- [ ] Off-site: Google Business Profile, reviews, listings on glamping and hospitality directories, press mentions
 - [ ] Named case studies with numbers (Buffelsdrift: 25 tents replaced, 9 added)
+
+### Analytics (Google Tag Manager GTM-NLQBRVG5)
+- [x] Container installed on every page (18 Dec 2026). Loads only on bucktents.co.za / www, not on the Vercel test site or localhost; add `?gtm_debug` to a test URL (Tag Assistant does this) to load it anyway
+- [x] A sent enquiry pushes `generate_lead` (with form_type and form_page) and `ninjaFormSubmission`, so the container's existing "contact_form_submit" GA4 tag keeps working
+- [x] Click-to-call and click-to-email tags work as before (they watch `tel:` and `mailto:` links)
+- [ ] In Tag Manager: add a Google tag for G-X0TBW2MG9N on All Pages. The container has none, so GA4 gets no page views, only the three events
+- [ ] In Tag Manager: pause the Custom HTML tag that listens for Ninja Forms (it needs jQuery and throws an error on the new site) and the "book_your_design_session_form" tag (it watches for an Elementor success message that no longer exists)
+- [ ] In Tag Manager: optionally move "contact_form_submit" to the `generate_lead` event, then mark it as a key event in GA4
+- [ ] Consent: the container grants all consent by default with no banner. Fine under POPIA, not for EU/UK visitors with Google Ads. Decide on a consent banner (Consent Mode v2)
 
 ### Phase 7 — Launch
 - [ ] Final content sign-off

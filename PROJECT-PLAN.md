@@ -4,7 +4,7 @@ Tick-off list for the move from WordPress/Elementor to the new site.
 `[x]` = done and checked in the browser · `[ ]` = still to do · **(decision)** = needs your call.
 
 Run it locally: `npm install` then `npm run dev` → http://localhost:4321
-Production build: `npm run build`. Hosting: **Vercel** — every page is static; the one exception is the form handler (`/api/enquiry/`), which runs as a Vercel Function and sends email through **Resend**.
+Production build: `npm run build`. Hosting: **Vercel** — every page is static; the one exception is the form handler (`/api/enquiry/`), which runs as a Vercel Function and sends email through the **bucktents.co.za mail server (SMTP at xneelo)**.
 
 **Test address: https://buck-tents.vercel.app** (Vercel project `buck-tents` in "yaku's projects").
 
@@ -21,7 +21,7 @@ Production build: `npm run build`. Hosting: **Vercel** — every page is static;
 | Inspect bucktents.co.za | [x] All 27 pages, 5 testimonials, gallery album and sitemap read |
 | Off WordPress/Elementor, much faster | [x] Static Astro site. Home page HTML 70 KB (was 517 KB), ~50 KB of CSS/JS for the whole site, no third-party requests on load |
 | All current elements carried over | [x] See section 2. A few things were deliberately changed — see section 4 |
-| Forms included | [x] Built and validated, sending from website@bucktents.co.za to the test inbox. [ ] Live once Resend and Vercel are set up — see 3.1 |
+| Forms included | [x] Built and validated, sending from website@bucktents.co.za to the test inbox. [ ] Live once the SMTP settings are added on Vercel — see 3.1 |
 | Current photos reused | [x] 238 photos pulled in, auto-resized to WebP per screen size |
 | Video links reused | [x] All 5 YouTube videos placed; they only load when clicked |
 | Body text in Poppins | [x] Self-hosted |
@@ -69,7 +69,7 @@ Production build: `npm run build`. Hosting: **Vercel** — every page is static;
 - [x] Required-field validation and a spam honeypot
 - [x] Own form handler `/api/enquiry/`: server-side validation, field whitelist, honeypot, branded email with Reply-To set to the visitor
 - [x] Works without JavaScript too (posts to the handler, then shows `/thank-you/`)
-- [ ] Live delivery — needs the Resend and Vercel setup in 3.1
+- [ ] Live delivery — needs the SMTP settings in 3.1
 
 ### 2.4 SEO / GEO foundations already in place
 - [x] Unique title and description on every page
@@ -82,23 +82,20 @@ Production build: `npm run build`. Hosting: **Vercel** — every page is static;
 
 ## 3. Needs you
 
-### 3.1 Forms: Vercel + Resend
-All three forms post to `/api/enquiry/`, which emails the enquiry via Resend **from website@bucktents.co.za** to **bucktents@creativeafrica.co.za** (testing). Subject looks like "New project enquiry: Jane Sample (Robertson)"; Reply goes straight to the visitor. Sender and inbox are environment variables, not code — see `.env.example`.
+### 3.1 Forms: Vercel + SMTP
+All three forms post to `/api/enquiry/`, which emails the enquiry through the bucktents.co.za mail server (SMTP at xneelo) **from website@bucktents.co.za** to **bucktents@creativeafrica.co.za** (testing). Subject looks like "New project enquiry: Jane Sample (Robertson)"; Reply goes straight to the visitor. Sender, inbox and mail server are environment variables, not code — see `.env.example`. (Switched from Resend to SMTP on 18 Dec 2026.)
 
-Checked locally: validation messages, honeypot, "not configured" error, no-JavaScript fallback and the email layout. A real email has **not** been sent yet — that needs the key below.
+Checked locally: validation messages, honeypot, "not configured" error, no-JavaScript fallback and the email layout. A real email has **not** been sent yet — that needs the SMTP settings below.
 
-**Resend** (free tier: 3 000 emails a month, 100 a day)
-- [ ] Create a Resend account
-- [ ] Add the domain `bucktents.co.za` in Resend → Domains
-- [ ] Add the DNS records Resend shows (a DKIM `TXT` on `resend._domainkey`, plus `MX` and `TXT` on the `send` subdomain) in xneelo konsoleH. These don't touch the existing mail setup, so info@ keeps working
-- [ ] Wait for Resend to show the domain as **Verified**
-- [ ] Create an API key with "Sending access"
+**Mailbox**
+- [ ] Make sure the mailbox `website@bucktents.co.za` exists in xneelo konsoleH (or use another bucktents.co.za mailbox and change `FORM_FROM` to match)
 
 **Vercel**
 - [x] Project `buck-tents` created and deployed to https://buck-tents.vercel.app
 - [x] `FORM_TO` = bucktents@creativeafrica.co.za and `FORM_FROM` = `Buck Tents Website <website@bucktents.co.za>` set
 - [x] Live checks: pages load, noindex present, old URLs redirect, form route validates and currently answers "Email is not configured yet"
-- [ ] Add `RESEND_API_KEY` (as a Sensitive variable), redeploy, then send a test from each form: project enquiry, FAQ "Ask us", blinds quote
+- [ ] Add `SMTP_HOST`, `SMTP_PORT` (465 or 587), `SMTP_USER` (the full mailbox address) and `SMTP_PASS` (as a Sensitive variable), redeploy, then send a test from each form: project enquiry, FAQ "Ask us", blinds quote
+- [ ] Remove the old `RESEND_API_KEY` variable if it was ever added
 
 **Before launch**
 - [ ] Change `FORM_TO` to info@bucktents.co.za

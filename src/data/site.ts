@@ -30,7 +30,7 @@ export const site = {
   // Carried over from the current site — verify before launch.
   rating: { value: '4.4', count: 184, source: 'Google' },
   /**
-   * All forms POST here. The route (src/pages/api/enquiry.ts) emails the enquiry through Resend.
+   * All forms POST here. The route (src/pages/api/enquiry.ts) emails the enquiry through the bucktents.co.za mail server (SMTP).
    * The receiving inbox and sender address are environment variables (FORM_TO, FORM_FROM), not code —
    * see .env.example. FORM_TO defaults to the Creative Africa test inbox until launch.
    */

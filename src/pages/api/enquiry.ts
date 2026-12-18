@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
-import { RESEND_API_KEY, FORM_TO, FORM_FROM } from 'astro:env/server';
+import nodemailer from 'nodemailer';
+import { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, FORM_TO, FORM_FROM } from 'astro:env/server';
 import { parseEnquiry, buildEmail } from '../../lib/enquiry';
 import { site } from '../../data/site';
 
@@ -28,27 +29,34 @@ export const POST: APIRoute = async ({ request, redirect }) => {
   const parsed = parseEnquiry(raw);
   if (!parsed.ok) return parsed.bot ? reply(true) : reply(false, parsed.error, parsed.status);
 
-  if (!RESEND_API_KEY) {
-    console.error('[enquiry] RESEND_API_KEY is not set — enquiry not sent.');
+  if (!SMTP_HOST || !SMTP_USER || !SMTP_PASS) {
+    console.error('[enquiry] SMTP_HOST, SMTP_USER or SMTP_PASS is not set — enquiry not sent.');
     return reply(false, 'Email is not configured yet.', 503);
   }
 
   const mail = buildEmail(parsed, site.url);
-  const res = await fetch('https://api.resend.com/emails', {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({
+  // Port 465 uses TLS from the start; 587 (or 25) starts plain and upgrades with STARTTLS.
+  const transport = nodemailer.createTransport({
+    host: SMTP_HOST,
+    port: SMTP_PORT,
+    secure: SMTP_PORT === 465,
+    auth: { user: SMTP_USER, pass: SMTP_PASS },
+    connectionTimeout: 10_000,
+    greetingTimeout: 10_000,
+    socketTimeout: 15_000,
+  });
+
+  try {
+    await transport.sendMail({
       from: FORM_FROM,
       to: FORM_TO.split(',').map((s) => s.trim()).filter(Boolean),
-      reply_to: parsed.email || undefined,
+      replyTo: parsed.email || undefined,
       subject: mail.subject,
       html: mail.html,
       text: mail.text,
-    }),
-  });
-
-  if (!res.ok) {
-    console.error('[enquiry] Resend error', res.status, await res.text().catch(() => ''));
+    });
+  } catch (err) {
+    console.error('[enquiry] SMTP error', err instanceof Error ? err.message : err);
     return reply(false, 'The message could not be sent.', 502);
   }
   return reply(true);

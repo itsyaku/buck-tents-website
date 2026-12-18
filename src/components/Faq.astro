@@ -1,0 +1,38 @@
+---
+import { faqGroups } from '../data/content';
+interface Props { groups?: typeof faqGroups }
+const { groups = faqGroups } = Astro.props;
+---
+<div class="faq-layout" data-faq>
+  <div class="faq-tabs" role="tablist" aria-label="Question topics">
+    {groups.map((g, i) => <button type="button" role="tab" aria-selected={i === 0 ? 'true' : 'false'} data-tab={g.id}>{g.label}</button>)}
+  </div>
+  <div>
+    {groups.map((g, i) => (
+      <div class="faq-group" data-panel={g.id} hidden={i !== 0 ? true : undefined}>
+        <h3>{g.label}</h3>
+        <div class="faq">
+          {g.items.map((it) => (
+            <details>
+              <summary>{it.q}</summary>
+              <div><p>{it.a}</p></div>
+            </details>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+</div>
+
+<noscript><style>.faq-tabs{display:none}.faq-group[hidden]{display:block}</style></noscript>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-faq]').forEach((root) => {
+    const tabs = root.querySelectorAll<HTMLButtonElement>('[data-tab]');
+    const panels = root.querySelectorAll<HTMLElement>('[data-panel]');
+    tabs.forEach((tab) => tab.addEventListener('click', () => {
+      tabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+      panels.forEach((p) => (p.hidden = p.dataset.panel !== tab.dataset.tab));
+    }));
+  });
+</script>

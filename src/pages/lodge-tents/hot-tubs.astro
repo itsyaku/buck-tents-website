@@ -1,0 +1,99 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Gallery from '../../components/Gallery.astro';
+import Cta from '../../components/Cta.astro';
+import { photo } from '../../lib/photos';
+
+const specs = [
+  ['Capacity', '3 – 5 people'],
+  ['Water volume', '850 litres'],
+  ['Inside diameter', '1 550 mm'],
+  ['Height', '700 mm'],
+  ['Bath depth', '600 mm'],
+  ['Empty weight', '100 kg'],
+  ['Full weight', 'Up to 1 400 kg with 4 adults'],
+  ['Bath material', 'Fibreglass-reinforced vinylester with gel-coat top coat'],
+  ['Cladding', 'CCA-treated pine, or optional rhino wood and aluminium'],
+  ['Heating time', '60 – 120 minutes'],
+  ['Heater', '2.5 mm stainless steel'],
+  ['Bath colour', 'Pebble grey'],
+];
+---
+<Base title="Wood-Fired Hot Tubs for Glamping Tents" description="Wood-fired snorkel hot tubs for safari lodge tents: marine-grade fibreglass, seats 3–5, 850 litres, heats in 60–120 minutes. Handmade in South Africa and supplied by Buck Tents." image={photo('2412-glamping-safari-tents-hot-tubs-6.webp')}>
+  <PageHero
+    eyebrow="Add-ons"
+    title="Wood-fired hot tubs, for a touch of <em>rustic elegance.</em>"
+    lede="One of the most indulgent additions to a glamping setup. A relaxing, rejuvenating soak that instantly lifts the romance."
+    image="2412-glamping-safari-tents-hot-tubs-6.webp"
+    alt="Wood-fired hot tub on a lodge deck at dusk, lit by lanterns"
+    crumbs={[{ label: 'Our tents', href: '/lodge-tents/' }, { label: 'Hot tubs' }]}
+  />
+
+  <section class="section">
+    <div class="wrap split">
+      <div data-reveal>
+        <p class="eyebrow">Built to the highest standard</p>
+        <h2 class="h2">Painstakingly constructed for <em>quality and durability.</em></h2>
+        <ul class="ticks" style="margin-top:2rem">
+          <li>Manufactured from marine-grade fibreglass — the same material used in luxury yachts</li>
+          <li>A well-shaped shell and ergonomically curved back make every position comfortable; the non-slip floor adds safety and stability</li>
+          <li>Spacious for two, great for four, and fun to share with a family of five</li>
+          <li>Handmade in South Africa by AfriCamps, SA’s glamping specialist</li>
+          <li>Easy to clean</li>
+        </ul>
+      </div>
+      <div class="media ratio-4x3 marks" data-reveal style="--d:.1s;overflow:visible"><Image src={photo('2412-glamping-safari-tents-hot-tubs-5.webp')} alt="Couple relaxing in a wood-fired hot tub overlooking wetland" widths={[600, 1100, 1639]} sizes="(min-width: 900px) 46vw, 92vw" /></div>
+    </div>
+  </section>
+
+  <section class="section section--canvas">
+    <div class="wrap split split--flip split--top">
+      <div data-reveal>
+        <p class="eyebrow">Technical specifications</p>
+        <h2 class="h2">Snorkel tubs, ideal for <em>timber decks.</em></h2>
+        <p style="margin-top:1.5rem">Wood-fired snorkel tubs are ideal for wooden decks. Please note that chimneys must be outdoors at all times.</p>
+        <ul class="ticks" style="margin:1.5rem 0 2.5rem">
+          <li>Fibreglass bath and base</li>
+          <li>CCA-treated pine or rhino wood cladding</li>
+          <li>Integrated water drain and filling point</li>
+          <li>A simple filter can be installed so the water can be reused like a pool</li>
+          <li>Proudly local, handmade in South Africa</li>
+        </ul>
+        <dl class="spec">{specs.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      </div>
+      <div class="drawings" data-reveal style="--d:.1s">
+        {[['2412-glamping-safari-tents-hot-tubs-7.webp', 'Wood-fired hot tub with stainless chimney'], ['2412-glamping-safari-tents-hot-tubs-8.webp', 'Hot tub side elevation with dimensions'], ['2412-glamping-safari-tents-hot-tubs-9.webp', 'Hot tub plan view with dimensions']].map(([s, a]) => (
+          <figure class="marks"><div><Image src={photo(s)} alt={a} widths={[500, 1000]} sizes="(min-width: 900px) 40vw, 92vw" /></div><figcaption class="caption">{a}</figcaption></figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="head">
+        <div data-reveal><p class="eyebrow">In use</p><h2 class="h2">A proven way to increase rental income and <em>attract more guests.</em></h2></div>
+        <p class="head__aside" data-reveal style="--d:.1s">With its rich history and health benefits, a wood-fired hot tub offers a truly unforgettable and therapeutic experience for your guests.</p>
+      </div>
+      <Gallery items={[
+        { src: '2412-glamping-safari-tents-hot-tubs-2.webp', alt: 'Family sharing a wood-fired hot tub' },
+        { src: '2603-wildernis-hottub.webp', alt: 'Wildernis tent with hot tub and fire pit' },
+        { src: '2412-glamping-safari-tents-hot-tubs-3.webp', alt: 'Guest relaxing in a hot tub with a drink' },
+        { src: '2412-glamping-safari-tents-hot-tubs-4.webp', alt: 'Hot tub with chimney beside the sea' },
+        { src: '2605-brandwag-glamping-day-tents-buck-tents.webp', alt: 'Brandwag tent deck with hot tub' },
+        { src: '2409-hot-robertson.jpg', alt: 'Robertson tent with a hot tub set into the deck' },
+      ]} />
+    </div>
+  </section>
+
+  <Cta eyebrow="Hot tub pricing" title="Add a hot tub to your <em>tent quote.</em>" text="Tell us which tent you are considering and we will include hot tub options and pricing." />
+</Base>
+
+<style>
+  .drawings { display: grid; gap: 2.5rem; }
+  .drawings figure { margin: 0; }
+  .drawings figure > div { background: #fff; border: 1px solid var(--line); padding: 1.5rem; }
+  .drawings img { width: 100%; max-height: 20rem; object-fit: contain; }
+</style>

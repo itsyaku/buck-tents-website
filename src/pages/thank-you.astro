@@ -1,0 +1,43 @@
+---
+// Shown to visitors whose browser submitted the form without JavaScript.
+// The page is static; the ?error=1 variant is switched on the client.
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import TentLine from '../components/TentLine.astro';
+import { site } from '../data/site';
+---
+<Base title="Thank you" noindex>
+  <section class="section section--dark done">
+    <TentLine class="done__art" />
+    <div class="wrap">
+      <div data-ok>
+        <p class="eyebrow">Enquiry received</p>
+        <h1 class="h1">Thank you. <em>We’ll be in touch shortly.</em></h1>
+        <p class="lede" style="margin-top:1.5rem">Your message is on its way to our team. We will contact you soon and send our info brochure in the meantime.</p>
+      </div>
+      <div data-err hidden>
+        <p class="eyebrow">Something went wrong</p>
+        <h1 class="h1">Your message <em>didn’t go through.</em></h1>
+        <p class="lede" style="margin-top:1.5rem">Please call or WhatsApp us on <a href={site.phoneHref}>{site.phone}</a>, or email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn--light" href="/lodge-tents/">Explore the tents <Icon name="arrow" /></a>
+        <a class="btn btn--ghost-light" href="/">Back to home</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  if (new URLSearchParams(location.search).has('error')) {
+    document.querySelector<HTMLElement>('[data-ok]')!.hidden = true;
+    document.querySelector<HTMLElement>('[data-err]')!.hidden = false;
+  }
+</script>
+
+<style>
+  .done { position: relative; overflow: hidden; min-height: 70vh; display: grid; align-items: center; }
+  .done :global(.done__art) { position: absolute; right: -5%; bottom: -1px; width: min(60rem, 85%); color: rgba(251, 249, 244, 0.08); }
+  .done .wrap { position: relative; }
+  .done .lede a { color: var(--brass-light); text-decoration: underline; text-underline-offset: 3px; }
+</style>

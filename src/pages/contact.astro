@@ -1,0 +1,75 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import { site } from '../data/site';
+const schema = { '@context': 'https://schema.org', '@type': 'ContactPage', name: 'Contact Buck Tents', url: `${site.url}/contact/` };
+---
+<Base title="Contact Buck Tents: Request a Safari Tent Quote" description="Request a quote for a luxury safari lodge tent. Call or WhatsApp +27 72 441 2625, email info@bucktents.co.za, or visit our workshop at 78B Bland Street, Mossel Bay." schema={schema}>
+  <PageHero eyebrow="Contact" title="Connect with <em>Buck Tents.</em>" lede="Ready to explore our tents and services? Use the form below, call or WhatsApp us, or email us directly — we will send you our price list and more information." crumbs={[{ label: 'Contact' }]} />
+
+  <section class="section" id="enquire">
+    <div class="wrap split split--top split--wide-right">
+      <div data-reveal>
+        <p class="eyebrow">Visit our workshop</p>
+        <dl class="spec">
+          <div><dt>Call / WhatsApp</dt><dd><a href={site.phoneHref}>{site.phone}</a></dd></div>
+          <div><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+          <div><dt>Address</dt><dd>{site.address.street}<br />{site.address.city}, {site.address.postalCode}<br />{site.address.country}</dd></div>
+        </dl>
+        <div class="btn-row">
+          <a class="btn btn--ghost" href={site.whatsapp} target="_blank" rel="noopener"><Icon name="whatsapp" /> WhatsApp us</a>
+          <a class="btn btn--ghost" href={site.mapsLink} target="_blank" rel="noopener"><Icon name="pin" /> Directions</a>
+        </div>
+        <p class="eyebrow" style="margin-top:3rem">Socials</p>
+        <ul class="socials">
+          <li><a href={site.social.facebook} target="_blank" rel="noopener"><Icon name="facebook" />Facebook</a></li>
+          <li><a href={site.social.instagram} target="_blank" rel="noopener"><Icon name="instagram" />Instagram</a></li>
+          <li><a href={site.social.youtube} target="_blank" rel="noopener"><Icon name="youtube" />YouTube</a></li>
+          <li><a href={site.social.linkedin} target="_blank" rel="noopener"><Icon name="linkedin" />LinkedIn</a></li>
+        </ul>
+      </div>
+      <div class="panel" data-reveal style="--d:.1s">
+        <h2 class="h3" style="margin-bottom:.5rem">Fill in the form and we’ll contact you shortly.</h2>
+        <p class="muted" style="margin-bottom:2rem">Meanwhile, we will send you our info brochure.</p>
+        <EnquiryForm />
+      </div>
+    </div>
+  </section>
+
+  <section class="map" aria-label="Map showing the Buck Tents workshop">
+    <button type="button" class="map__load" data-map={site.mapsEmbed}>
+      <span><Icon name="pin" /></span>
+      <strong>{site.address.street}, {site.address.city}</strong>
+      <small>Load interactive map</small>
+    </button>
+  </section>
+</Base>
+
+<style>
+  .socials { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.25rem 2rem; max-width: 24rem; }
+  .socials a { display: flex; align-items: center; gap: 0.75rem; padding: 0.6rem 0; border-bottom: 1px dashed var(--line-strong); font-weight: 500; color: var(--ink); transition: color 0.2s; }
+  .socials a:hover { color: var(--olive); }
+  .socials :global(svg) { width: 1.1rem; height: 1.1rem; color: var(--olive); }
+  .map { background: var(--ink); height: clamp(20rem, 45vw, 30rem); position: relative; }
+  .map :global(iframe) { width: 100%; height: 100%; border: 0; filter: grayscale(0.35) contrast(1.05); }
+  .map__load { width: 100%; height: 100%; border: 0; cursor: pointer; color: var(--paper); display: grid; place-content: center; justify-items: center; gap: 0.5rem; background-color: var(--ink); background-image: repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0 1px, transparent 1px 44px), repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0 1px, transparent 1px 44px); transition: background-color 0.3s; }
+  .map__load:hover { background-color: var(--ink-2); }
+  .map__load span { width: 3.5rem; height: 3.5rem; border: 1px solid rgba(251, 249, 244, 0.4); border-radius: 50%; display: grid; place-items: center; margin-bottom: 0.75rem; }
+  .map__load :global(svg) { width: 1.3rem; height: 1.3rem; color: var(--brass-light); }
+  .map__load strong { font-family: var(--font-display); font-weight: 600; font-size: 1.35rem; letter-spacing: -0.015em; }
+  .map__load small { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(251, 249, 244, 0.6); }
+</style>
+
+<script>
+  document.querySelector<HTMLButtonElement>('[data-map]')?.addEventListener('click', (e) => {
+    const btn = e.currentTarget as HTMLButtonElement;
+    const f = document.createElement('iframe');
+    f.src = btn.dataset.map!;
+    f.loading = 'lazy';
+    f.title = 'Buck Tents workshop on Google Maps';
+    f.referrerPolicy = 'no-referrer-when-downgrade';
+    btn.replaceWith(f);
+  });
+</script>

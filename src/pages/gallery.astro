@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Gallery from '../components/Gallery.astro';
+import Cta from '../components/Cta.astro';
+import { photo } from '../lib/photos';
+
+const items = [
+  { src: '2502-outdoor.webp', alt: 'Outeniqua venue tent with dining deck above the ocean at dusk', tag: 'exteriors' },
+  { src: '2602-ruiterbosch-serengeti.webp', alt: 'Ruiterbosch bedroom with four-poster bed', tag: 'interiors' },
+  { src: '2603-w-top-landscape.webp', alt: 'Aerial view of a Wildernis tent in the veld', tag: 'exteriors' },
+  { src: '2411-safari-glamping-tent-bathroom.webp', alt: 'Lodge tent bathroom with freestanding bath', tag: 'interiors' },
+  { src: '2605-brandwag-glamping-star-tents-buck-tents.webp', alt: 'Brandwag tent lit at night under the Milky Way', tag: 'exteriors' },
+  { src: '2602-glentana-safari-lodge-tent.webp', alt: 'Glentana safari lodge tent on a raised timber deck', tag: 'exteriors' },
+  { src: '2502-aindoor-2.webp', alt: 'Lounge interior with striped sofas under canvas', tag: 'interiors' },
+  { src: '2311-00aa-ckhva9b.jpeg', alt: 'Buck Tents team fitting a canvas roof on site', tag: 'build' },
+  { src: '2603-montagu-buck-tents-a3.webp', alt: 'Montagu master suite with freestanding bath', tag: 'interiors' },
+  { src: '2411-glamping-safari-tents-1.webp', alt: 'Lodge tents above a beach, seen from the air', tag: 'exteriors' },
+  { src: '2602-spa-1.webp', alt: 'Glentana tent fitted out as a spa', tag: 'interiors' },
+  { src: '2412-glamping-safari-tents-hot-tubs-5.webp', alt: 'Couple in a wood-fired hot tub', tag: 'hot-tubs' },
+  { src: '2603-roof.webp', alt: 'Double canvas roof seen from above', tag: 'exteriors' },
+  { src: '2311-00bb-7vlrgkw.jpeg', alt: 'Lodge tent under construction on a timber deck', tag: 'build' },
+  { src: '2411-glamping-safari-tents-t14.webp', alt: 'Furnished lodge suite with fireplace', tag: 'interiors' },
+  { src: '2602-robertson-serengetti.webp', alt: 'Robertson safari tent on the savannah', tag: 'exteriors' },
+  { src: '2602-robertson-badkamer.webp', alt: 'Copper bath in a Robertson bathroom', tag: 'interiors' },
+  { src: '2412-glamping-safari-tents-hot-tubs-6.webp', alt: 'Hot tub on a deck at dusk', tag: 'hot-tubs' },
+  { src: '2605-outeniqua-bar-buck-tents.webp', alt: 'Outeniqua bar tent beside a river', tag: 'exteriors' },
+  { src: '2603-montagu-buck-tents-a2.webp', alt: 'Montagu dining area with chandelier', tag: 'interiors' },
+  { src: '2311-00aa-dcw9kat.jpeg', alt: 'Completed lodge tent in forest after installation', tag: 'build' },
+  { src: '2603-wildernis-view.webp', alt: 'Wildernis tent at sunset', tag: 'exteriors' },
+  { src: '2502-aindoor-3.webp', alt: 'Restaurant kitchen and counter under canvas', tag: 'interiors' },
+  { src: '2504-loerie-glamping-diy-a.webp', alt: 'Loerie DIY frame assembled on a deck', tag: 'build' },
+  { src: '2601-kleinkaroo-buck-tents-horses-ww-1.webp', alt: 'Klein Karoo tent with horses grazing', tag: 'exteriors' },
+  { src: '2602-coastal-ruiterbosch.webp', alt: 'Coastal Ruiterbosch interior', tag: 'interiors' },
+  { src: '2603-wildernis-hottub.webp', alt: 'Wildernis tent with hot tub and fire pit', tag: 'hot-tubs' },
+  { src: '2602-glentana-top.webp', alt: 'Glentana tents linked by pathways, from above', tag: 'exteriors' },
+  { src: '2603-wildernis-int-collonial.webp', alt: 'Wildernis colonial-style living area', tag: 'interiors' },
+  { src: '2502-outdoor2.webp', alt: 'Loungers on a lodge deck at sunset', tag: 'exteriors' },
+  { src: '2603-outeniqua-buck-tents-restaurant-3.webp', alt: 'Restaurant tent with guests dining on the deck', tag: 'exteriors' },
+  { src: '2411-glamping-safari-tents-t12.webp', alt: 'Kitchen and dining interior in a lodge tent', tag: 'interiors' },
+  { src: '2605-brandwag-glamping-top-buck-tents.webp', alt: 'Brandwag roof and deck from above', tag: 'exteriors' },
+];
+const tags = [['all', 'All'], ['exteriors', 'Exteriors'], ['interiors', 'Interiors'], ['build', 'On site'], ['hot-tubs', 'Hot tubs']];
+---
+<Base title="Gallery: Safari Lodge Tents, Interiors & Installations" description="Photo gallery of Buck Tents safari lodge tents — exteriors, furnished interiors, on-site installation and wood-fired hot tubs." image={photo('2502-outdoor.webp')}>
+  <PageHero eyebrow="Gallery" title="Canvas architecture, <em>inside and out.</em>" lede="Exteriors, interiors and installations from across the Buck Tents range." crumbs={[{ label: 'Gallery' }]}>
+    <div class="chips" role="group" aria-label="Filter gallery" data-gfilter style="margin-top:2.25rem">
+      {tags.map(([k, l], i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-tag={k}>{l}</button>)}
+    </div>
+  </PageHero>
+
+  <section class="section" style="padding-top:clamp(2rem,4vw,3.5rem)">
+    <div class="wrap" id="gallery-grid"><Gallery items={items} cols={4} /></div>
+  </section>
+
+  <Cta />
+</Base>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('[data-gfilter]');
+  const tiles = document.querySelectorAll<HTMLElement>('#gallery-grid [data-tag]');
+  bar?.querySelectorAll<HTMLButtonElement>('button').forEach((btn) => btn.addEventListener('click', () => {
+    bar.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    tiles.forEach((t) => (t.hidden = btn.dataset.tag !== 'all' && t.dataset.tag !== btn.dataset.tag));
+  }));
+</script>

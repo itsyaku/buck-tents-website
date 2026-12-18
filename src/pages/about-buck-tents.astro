@@ -1,0 +1,109 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import Cta from '../components/Cta.astro';
+import { testimonials } from '../data/content';
+import { photo } from '../lib/photos';
+const lead = testimonials[0];
+---
+<Base title="About Buck Tents: A Family of Canvas Craftsmen in Mossel Bay" description="Buck Tents is a family-run manufacturer of luxury safari lodge tents in Mossel Bay, South Africa. Quality over quantity, and a return to excellence in textile manufacturing." image={photo('2611-groep-familie-foto.webp')}>
+  <PageHero
+    eyebrow="About Buck Tents"
+    title="Quality over quantity. A return to excellence in <em>textile manufacturing.</em>"
+    lede="Our mission is clear: to craft exceptional canvas products of the highest quality, in a work atmosphere that feels like family — where collaboration and passion thrive."
+    crumbs={[{ label: 'About' }]}
+  />
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="media ratio-21x9 lead-img" data-reveal><Image src={photo('2611-groep-familie-foto.webp')} alt="The Buck family standing in the Buck Tents workshop in Mossel Bay" widths={[768, 1143]} sizes="(min-width: 1400px) 1320px, 92vw" loading="eager" style="object-position:50% 30%" /></div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap split split--top">
+      <div data-reveal>
+        <p class="eyebrow">Our goal</p>
+        <h2 class="h2">Products with enhanced resilience, built to withstand <em>wear, pressure and time.</em></h2>
+      </div>
+      <div class="prose" data-reveal style="--d:.1s">
+        <p class="lede">At Buck Tents, we have chosen to channel our aspirations toward the pursuit of quality over quantity and a renaissance in textile manufacturing excellence.</p>
+        <p>Our aim is to produce products with enhanced resilience, capable of withstanding wear, pressure or damage. We are driven to inspire, innovate, and continually elevate our standards in every aspect.</p>
+        <p>Buck Tents was born from a simple belief: that the boundary between luxury and wilderness shouldn’t have to exist. From our workshop in Mossel Bay, we’ve spent years perfecting the art of crafting safari structures that don’t just shelter — they transport.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--canvas">
+    <div class="wrap">
+      <div class="head">
+        <div data-reveal><p class="eyebrow">The people</p><h2 class="h2">Skilled, dedicated craftsmen <em>and women.</em></h2></div>
+        <p class="head__aside" data-reveal style="--d:.1s">We are blessed with great staff members with years of experience in the canvas tent business. Nico and Elaine have been with us from the beginning, and work alongside us in the manufacturing and assembling processes.</p>
+      </div>
+      <div class="people">
+        <figure data-reveal><div class="media ratio-3x2"><Image src={photo('2007-quality-canvas-tents-in-south-africa-01.jpg')} alt="Buck Tents team working on a canvas tent" widths={[400, 600]} sizes="(min-width: 800px) 30vw, 92vw" /></div><figcaption class="caption">In the workshop</figcaption></figure>
+        <figure data-reveal style="--d:.08s"><div class="media ratio-3x2"><Image src={photo('2007-staff.jpg')} alt="Buck Tents workshop team members" widths={[400, 600]} sizes="(min-width: 800px) 30vw, 92vw" /></div><figcaption class="caption">Our workshop team</figcaption></figure>
+        <figure data-reveal style="--d:.16s"><div class="media ratio-3x2"><Image src={photo('2007-buck-family-canvas-tents-in-south-africa-01.jpg')} alt="The Buck family in the workshop" widths={[400, 800, 1200]} sizes="(min-width: 800px) 30vw, 92vw" /></div><figcaption class="caption">A family business, run by family</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap values">
+      <article data-reveal>
+        <span>01</span>
+        <h3 class="h3">Where visions become realities</h3>
+        <p>We don’t just build; we create. Our passion for craftsmanship is the power that brings your vision to life, proving that even the most ambitious dreams can become reality.</p>
+      </article>
+      <article data-reveal style="--d:.08s">
+        <span>02</span>
+        <h3 class="h3">Luxury with a conscience</h3>
+        <p>Our tents are gateways to the great outdoors, designed for the discerning traveller who values both comfort and a deep respect for the planet. We believe in leaving only the lightest of footprints.</p>
+      </article>
+      <article data-reveal style="--d:.16s">
+        <span>03</span>
+        <h3 class="h3">Built to endure</h3>
+        <p>Durability and an extended lifespan stem directly from exceptional design, the high-quality materials we select, and our unwavering commitment to craftsmanship. Our tents last more than 30 years.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section section--dark">
+    <div class="wrap split split--wide-right">
+      <div class="media ratio-4x5" data-reveal><Image src={photo('2405-leeu-sep.jpg')} alt="Safari lodge tent on the plains with a lion in the foreground" widths={[500, 1100]} sizes="(min-width: 900px) 38vw, 92vw" /></div>
+      <figure class="quote" data-reveal style="--d:.1s">
+        <p class="eyebrow">In our clients’ words</p>
+        <blockquote style="font-size:clamp(1.25rem,2.1vw,1.75rem)"><p>“{lead.quote}”</p></blockquote>
+        <figcaption><strong>{lead.name}</strong>{lead.role}</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div data-reveal>
+        <p class="eyebrow">The future of hospitality</p>
+        <h2 class="h2">Travellers want an experience, <em>not just a holiday.</em></h2>
+        <p style="margin-top:1.5rem">Today’s travellers aren’t just looking for a holiday; they want a bespoke, once-in-a-lifetime experience. This shift is why glamping is redefining travel. It offers the perfect harmony of nature’s beauty and modern comfort — a unique escape that traditional hotels can’t match.</p>
+        <div class="btn-row"><a class="arrow-link" href="/why-glamping/">Eight reasons to enter glamping <Icon name="arrow" /></a></div>
+      </div>
+      <div class="media ratio-4x3" data-reveal style="--d:.1s"><Image src={photo('2509-dream.-buck-tents.webp')} alt="Lodge tent on a rocky outcrop above a valley" widths={[600, 1200, 1800]} sizes="(min-width: 900px) 46vw, 92vw" /></div>
+    </div>
+  </section>
+
+  <Cta />
+</Base>
+
+<style>
+  .people { display: grid; gap: 2rem; }
+  .people figure { margin: 0; }
+  @media (min-width: 800px) { .people { grid-template-columns: repeat(3, 1fr); } }
+  .values { display: grid; gap: 0; border-top: 1px solid var(--line-strong); }
+  .values article { padding: 2.5rem 0; border-bottom: 1px dashed var(--line-strong); }
+  .values span { font-family: var(--font-display); font-weight: 300; font-size: 2.1rem; color: var(--brass); letter-spacing: -0.03em; display: block; margin-bottom: 1.25rem; line-height: 1; }
+  .values h3 { margin-bottom: 0.9rem; }
+  .values p { color: var(--muted); font-size: 0.96rem; }
+  @media (min-width: 900px) { .values { grid-template-columns: repeat(3, 1fr); } .values article { padding: 2.75rem 2.5rem 2.75rem 0; border-bottom: 0; } .values article + article { padding-left: 2.5rem; border-left: 1px dashed var(--line-strong); } }
+</style>

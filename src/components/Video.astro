@@ -1,0 +1,11 @@
+---
+import { Image } from 'astro:assets';
+import { photo } from '../lib/photos';
+import Icon from './Icon.astro';
+interface Props { id: string; title: string; poster: string; label?: string; note?: string }
+const { id, title, poster, label = 'Play film', note } = Astro.props;
+---
+<button class="video" type="button" data-yt={id} data-title={title} aria-label={`Play video: ${title}`}>
+  <Image src={photo(poster)} alt="" widths={[640, 960, 1440, 1920]} sizes="(min-width: 1400px) 1320px, 92vw" loading="lazy" />
+  <span class="video__play"><i><Icon name="play" /></i><span>{label}{note && <small>{note}</small>}</span></span>
+</button>

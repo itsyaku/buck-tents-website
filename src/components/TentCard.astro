@@ -1,0 +1,20 @@
+---
+import { Image } from 'astro:assets';
+import { photo } from '../lib/photos';
+import { groups, type Tent } from '../data/tents';
+import Icon from './Icon.astro';
+interface Props { tent: Tent; delay?: number; eager?: boolean }
+const { tent, delay = 0, eager = false } = Astro.props;
+---
+<article class="tent-card" data-reveal data-group={tent.group} style={`--d:${delay}s`}>
+  <div class="tent-card__media">
+    <Image src={photo(tent.card)} alt={`${tent.fullName} by Buck Tents`} widths={[400, 640, 900]} sizes="(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 92vw" loading={eager ? 'eager' : 'lazy'} />
+    {tent.bestseller && <span class="tent-card__flag">Bestseller</span>}
+  </div>
+  <div class="tent-card__body">
+    <div class="tent-card__kicker"><span>{groups[tent.group].label}</span><span>{tent.footprint}</span></div>
+    <h3><a href={`/lodge-tents/${tent.slug}/`}>{tent.name}</a></h3>
+    <p>{tent.tagline}</p>
+    <div class="tent-card__meta"><span>{tent.capacity ?? tent.idealUse}</span><Icon name="arrow" /></div>
+  </div>
+</article>

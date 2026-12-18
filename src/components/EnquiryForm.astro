@@ -1,0 +1,107 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+import { tents } from '../data/tents';
+interface Props {
+  /** 'project' = the full enquiry form; 'question' = short "ask us" form; 'blinds' = local blinds enquiry */
+  variant?: 'project' | 'question' | 'blinds';
+  tent?: string;
+  id?: string;
+}
+const { variant = 'project', tent, id = 'enquiry-form' } = Astro.props;
+// Field names here must match the whitelist in src/lib/enquiry.ts — anything else is dropped server-side.
+---
+<form class="form" id={id} method="post" action={site.formEndpoint} data-form novalidate>
+  <input type="hidden" name="_form" value={variant} />
+  <input type="hidden" name="_page" value={Astro.url.pathname} />
+  <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="_honey" tabindex="-1" autocomplete="off" /></label></div>
+
+  {variant === 'project' && (
+    <>
+      <div class="field"><label for={`${id}-fn`}>First name <span>*</span></label><input id={`${id}-fn`} name="First name" type="text" placeholder="e.g. John" autocomplete="given-name" required /></div>
+      <div class="field"><label for={`${id}-ln`}>Last name <span>*</span></label><input id={`${id}-ln`} name="Last name" type="text" placeholder="e.g. Smith" autocomplete="family-name" required /></div>
+      <div class="field"><label for={`${id}-em`}>Email address <span>*</span></label><input id={`${id}-em`} name="Email" type="email" placeholder="e.g. john@yourlodge.com" autocomplete="email" required /></div>
+      <div class="field"><label for={`${id}-ph`}>Phone / WhatsApp <span>*</span></label><input id={`${id}-ph`} name="Phone" type="tel" placeholder="+27 72 258 8789" autocomplete="tel" required /></div>
+      <div class="field"><label for={`${id}-loc`}>Where are you located?</label><input id={`${id}-loc`} name="Located" type="text" placeholder="City, country" /></div>
+      <div class="field"><label for={`${id}-site`}>Where would the tents be built?</label><input id={`${id}-site`} name="Build location" type="text" placeholder="Region or property" /></div>
+      <div class="field">
+        <label for={`${id}-pt`}>Project type <span>*</span></label>
+        <select id={`${id}-pt`} name="Project type" required>
+          <option value="">Select your project type</option>
+          <option>Glamping Destination</option><option>Safari Lodge</option><option>Luxury Airbnb</option><option>Private Retreat</option><option>Something Unique</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for={`${id}-ct`}>Customer type <span>*</span></label>
+        <select id={`${id}-ct`} name="Customer type" required>
+          <option value="">Select</option><option>Private</option><option>Business</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for={`${id}-tent`}>Tent of interest</label>
+        <select id={`${id}-tent`} name="Tent of interest">
+          <option value="">Not sure yet</option>
+          {tents.map((t) => <option selected={t.name === tent}>{t.name}</option>)}
+          <option>Custom design</option>
+        </select>
+      </div>
+      <div class="field"><label for={`${id}-n`}>Number of tents</label><input id={`${id}-n`} name="Number of tents" type="text" placeholder="e.g. 2, 5, 10+" inputmode="numeric" /></div>
+      <div class="field full"><label for={`${id}-open`}>When are you planning to open?</label><input id={`${id}-open`} name="Planned opening" type="date" /></div>
+      <div class="field full"><label for={`${id}-msg`}>Briefly describe your project</label><textarea id={`${id}-msg`} name="Message" placeholder="Country, site details, timeline, or special requirements…"></textarea></div>
+    </>
+  )}
+
+  {variant !== 'project' && (
+    <>
+      <div class="field full"><label for={`${id}-name`}>Name <span>*</span></label><input id={`${id}-name`} name="Name" type="text" autocomplete="name" required /></div>
+      <div class="field"><label for={`${id}-em`}>Email <span>*</span></label><input id={`${id}-em`} name="Email" type="email" autocomplete="email" required /></div>
+      <div class="field"><label for={`${id}-ph`}>Telephone <span>*</span></label><input id={`${id}-ph`} name="Phone" type="tel" autocomplete="tel" required /></div>
+      {variant === 'blinds' && <div class="field full"><label for={`${id}-area`}>Suburb / town</label><input id={`${id}-area`} name="Area" type="text" placeholder="Mossel Bay and surrounds" /></div>}
+      <div class="field full"><label for={`${id}-msg`}>{variant === 'blinds' ? 'Tell us about the space' : 'Your question'} <span>*</span></label><textarea id={`${id}-msg`} name="Message" required></textarea></div>
+    </>
+  )}
+
+  <p class="form__status" role="status" aria-live="polite" hidden></p>
+  <div class="form__foot full">
+    <p class="form__note"><Icon name="lock" /> 100% private. We never share your details.</p>
+    <button class="btn" type="submit">{variant === 'project' ? 'Send enquiry' : variant === 'blinds' ? 'Request a blinds quote' : 'Ask us'} <Icon name="arrow" /></button>
+  </div>
+</form>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-form]').forEach((form) => {
+    const status = form.querySelector<HTMLElement>('.form__status')!;
+    const say = (msg: string) => { status.textContent = msg; status.hidden = false; };
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      const data = new FormData(form);
+      const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+      const label = btn.innerHTML;
+      btn.disabled = true;
+      btn.textContent = 'Sending…';
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(Object.fromEntries(data)),
+        });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || !json.ok) throw new Error(json.error || String(res.status));
+        form.reset();
+        say('Thank you — your enquiry is on its way. We will contact you shortly and send our info brochure in the meantime.');
+      } catch (err) {
+        const detail = userMessage(err);
+        say(detail ?? 'Sorry, your message could not be sent just now. Please call or WhatsApp us on +27 72 441 2625, or email info@bucktents.co.za.');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = label;
+      }
+    });
+    // Show the server's validation message (e.g. "Please enter a valid email address.") but hide technical errors.
+    const userMessage = (err: unknown) => {
+      const m = err instanceof Error ? err.message : '';
+      return /^(Please|“)/.test(m) || / is too long\.$/.test(m) ? m : null;
+    };
+  });
+</script>

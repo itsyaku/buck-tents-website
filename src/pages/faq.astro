@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Faq from '../components/Faq.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import { faqGroups } from '../data/content';
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqGroups.flatMap((g) => g.items).map((it) => ({ '@type': 'Question', name: it.q, acceptedAnswer: { '@type': 'Answer', text: it.a } })),
+};
+---
+<Base title="Safari Tent FAQ: Canvas, Lifespan, Bases, Pricing & Delivery" description="Answers to common questions about Buck Tents safari lodge tents: canvas specifications, 30+ year lifespan, base requirements, customisation, turnkey installation, pricing and international delivery." schema={schema}>
+  <PageHero eyebrow="Frequently asked questions" title="Common questions, <em>answered.</em>" lede="Everything lodge owners ask us before they commit — from canvas and lifespan to bases, delivery and pricing." crumbs={[{ label: 'FAQ' }]} />
+
+  <section class="section">
+    <div class="wrap"><Faq /></div>
+  </section>
+
+  <section class="section section--canvas" id="ask">
+    <div class="wrap split split--top split--wide-right">
+      <div data-reveal>
+        <p class="eyebrow">Didn’t find an answer?</p>
+        <h2 class="h2">Ask us <em>directly.</em></h2>
+        <p class="lede" style="margin-top:1.5rem">If you couldn’t find a satisfactory answer or have a different question, send it to us here and we will get back to you within one business day.</p>
+      </div>
+      <div class="panel" data-reveal style="--d:.1s"><EnquiryForm variant="question" id="ask-form" /></div>
+    </div>
+  </section>
+</Base>

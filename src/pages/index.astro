@@ -1,0 +1,360 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import TentCard from '../components/TentCard.astro';
+import TentLine from '../components/TentLine.astro';
+import Video from '../components/Video.astro';
+import Faq from '../components/Faq.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import { site } from '../data/site';
+import { tents, process, getTent } from '../data/tents';
+import { testimonials, marquee } from '../data/content';
+import { photo } from '../lib/photos';
+
+const featured = ['klein-karoo-safari-tent', 'robertson-safari-tent', 'montagu-safari-tent', 'wildernis-safari-tent', 'glentana-safari-tent', 'ruiterbosch-safari-tent'].map(getTent);
+const others = tents.filter((t) => !featured.includes(t));
+const [lead, ...rest] = testimonials;
+const schema = { '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: site.url };
+---
+<Base title="Buck Tents | Luxury Safari Lodge Tents, Handcrafted in South Africa" schema={schema}>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero__stage">
+      <div class="hero__img">
+        <Image src={photo('2611-1st-buck-tents.webp')} alt="Luxury safari lodge tent with a hot tub deck overlooking a wetland at dawn" widths={[768, 1280, 1920, 2560]} sizes="100vw" loading="eager" fetchpriority="high" quality={78} />
+      </div>
+      <!-- Text sits in a compact band across the top of the photo, so the tent below stays clear. -->
+      <div class="wrap hero__inner">
+        <div class="hero__title">
+          <p class="eyebrow hero__in" style="--i:0">Handcrafted in Mossel Bay, South Africa</p>
+          <h1 class="hero__h1 hero__in" style="--i:1">Safari tents your guests will <em>never forget.</em></h1>
+        </div>
+        <div class="hero__aside">
+          <p class="hero__lede hero__in" style="--i:2">Bespoke safari lodge tents built to last 30+ years. We take your vision from sketch to stunning reality — for glamping resorts, luxury Airbnbs and game lodges worldwide.</p>
+          <div class="btn-row hero__in" style="--i:3">
+            <a class="btn btn--light" href="#enquire">Request a quote <Icon name="arrow" /></a>
+            <a class="btn btn--ghost-light" href="/lodge-tents/">Explore the tents</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero__rail hero__in" style="--i:4">
+      <dl class="wrap hero__facts">
+        <div><dt>Google reviews</dt><dd><span class="hero__stars">{[0, 1, 2, 3, 4].map(() => <Icon name="star" />)}</span>{site.rating.value} <small>/ {site.rating.count} reviews</small></dd></div>
+        <div><dt>Built to last</dt><dd>30+ years</dd></div>
+        <div><dt>Projects delivered</dt><dd>200+</dd></div>
+        <div><dt>Design to installation</dt><dd>Worldwide</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker__track">
+      {[0, 1].map(() => marquee.map((m) => <span>{m}<i /></span>))}
+    </div>
+  </div>
+
+  <!-- INTRO -->
+  <section class="section">
+    <div class="wrap">
+      <div class="intro">
+        <div data-reveal>
+          <p class="eyebrow">A family of canvas craftsmen</p>
+          <h2 class="h1">We build each structure to the highest standard, matching premium-grade materials with <em>expert craftsmanship.</em></h2>
+        </div>
+        <div class="intro__grid">
+          <figure class="intro__photo marks" data-reveal>
+            <div class="media ratio-3x2"><Image src={photo('2611-groep-familie-foto.webp')} alt="The Buck family in the Buck Tents workshop" widths={[480, 800, 1143]} sizes="(min-width: 900px) 44vw, 92vw" /></div>
+            <figcaption class="caption">The Buck family · Mossel Bay workshop</figcaption>
+          </figure>
+          <div data-reveal style="--d:.12s">
+            <p class="lede">Buck Tents was born from a simple belief: that the boundary between luxury and wilderness shouldn’t have to exist. Based in Mossel Bay, South Africa, we’ve spent years perfecting the art of crafting safari structures that don’t just shelter — they transport.</p>
+            <p>Today’s discerning traveller demands more than a room with a view. They want an experience that lives in memory long after checkout. That’s exactly what a Buck Tent delivers — for your guests, and for your business.</p>
+            <div class="btn-row">
+              <a class="btn" href="#enquire">Get a quote <Icon name="arrow" /></a>
+              <a class="btn btn--ghost" href="/about-buck-tents/">Our story</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLLECTION -->
+  <section class="section section--dark">
+    <div class="wrap">
+      <div class="head">
+        <div data-reveal>
+          <p class="eyebrow">The collection</p>
+          <h2 class="h2">Transform your landscape into an <em>unforgettable retreat.</em></h2>
+        </div>
+        <div class="head__aside" data-reveal style="--d:.1s">
+          <p>Ten proven designs, from a compact spa suite to a three-bedroom family lodge. Every one is a starting point — sizes, layouts, colours and finishes are yours to change.</p>
+          <a class="arrow-link" href="/lodge-tents/">Explore our tents <Icon name="arrow" /></a>
+        </div>
+      </div>
+      <div class="tent-grid">
+        {featured.map((t, i) => <TentCard tent={t} delay={(i % 3) * 0.08} />)}
+      </div>
+      <div class="also" data-reveal>
+        <span>Also in the range</span>
+        <ul>{others.map((t) => <li><a href={`/lodge-tents/${t.slug}/`}>{t.name}<small>{t.footprint}</small></a></li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- FILM -->
+  <section class="section">
+    <div class="wrap">
+      <div class="head">
+        <div data-reveal>
+          <p class="eyebrow">Full documentary · 4K</p>
+          <h2 class="h2">See how we build <em>dreams.</em></h2>
+        </div>
+        <p class="head__aside" data-reveal style="--d:.1s">A behind-the-scenes look at how a Buck Tent goes from concept sketch to a breathtaking, fully installed glamping destination.</p>
+      </div>
+      <div class="marks" data-reveal>
+        <Video id={site.videos.documentary} title="How Buck Tents builds a glamping destination" poster="2411-glamping-safari-tents-1.webp" label="Watch the film" note="Opens here · YouTube" />
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="section section--canvas">
+    <div class="wrap split split--top split--wide-right">
+      <div class="sticky" data-reveal>
+        <p class="eyebrow">How it works</p>
+        <h2 class="h2">Sketch to stunning in <em>six phases.</em></h2>
+        <p class="lede" style="margin-top:1.5rem">We’ve refined this process across 200+ projects. Every stage is designed to maximise your clarity, your confidence, and the quality of your final tent.</p>
+        <div class="btn-row"><a class="btn" href="#enquire">Get a free quote <Icon name="arrow" /></a></div>
+      </div>
+      <ol class="steps" style="grid-template-columns:1fr">
+        {process.map((s, i) => <li data-reveal style={`--d:${i * 0.05}s`}><h3>{s.title}</h3><p>{s.text}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section class="section">
+    <div class="wrap">
+      <div class="head">
+        <div data-reveal>
+          <p class="eyebrow">Why lodge owners choose us</p>
+          <h2 class="h2">Our most popular structures, <em>built your way.</em></h2>
+        </div>
+        <div class="head__aside" data-reveal style="--d:.1s">
+          <p>Explore the range of safari tent configurations we design and manufacture for lodges worldwide.</p>
+          <a class="arrow-link" href="/lodge-tents/">Explore our tents <Icon name="arrow" /></a>
+        </div>
+      </div>
+      <div class="bento">
+        <a class="bento__hero" href="/lodge-tents/klein-karoo-safari-tent/" data-reveal>
+          <Image src={photo('2504-kleinkaroo-glamping-tent.webp')} alt="Klein Karoo safari tent at sunset" widths={[480, 800, 1100]} sizes="(min-width: 1000px) 36vw, 92vw" />
+          <div><small>Bestseller</small><h3>Klein Karoo Safari Tent</h3><p>4.5 by 10 metres of suite, designed around your guests.</p><span class="arrow-link">View the Klein Karoo <Icon name="arrow" /></span></div>
+        </a>
+        <div class="bento__canvas" data-reveal style="--d:.08s">
+          <Image src={photo('2502-outdoor2.webp')} alt="Lodge deck with loungers under a Buck Tents canvas roof at sunset" widths={[480, 800, 1200]} sizes="(min-width: 1000px) 36vw, 92vw" />
+          <ul><li>Waterproof</li><li>UV resistant</li><li>Anti-rot & fungal</li><li>Tear & rip resistant</li></ul>
+        </div>
+        <div class="bento__card bento__card--olive" data-reveal style="--d:.12s">
+          <h3>Zero templates.<em>Total freedom.</em></h3>
+          <p>Every tent starts with your brief and a blank canvas — colour, size, layout and interior.</p>
+          <ul class="ticks"><li>UV-resistant custom colour matching to your brand</li><li>3D renders before any commitment</li><li>Interior fit-out design included</li></ul>
+        </div>
+        <div class="bento__card bento__card--sand" data-reveal style="--d:.16s">
+          <p class="bento__big">8–14<small>weeks</small></p>
+          <h3>On time.</h3>
+          <p>Contractually backed timelines. You always know exactly where your project stands.</p>
+          <ul class="ticks"><li>Firm delivery date from day one</li><li>Weekly project updates</li><li>Rush options available</li></ul>
+          <TentLine class="bento__art" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section section--dark">
+    <div class="wrap">
+      <div class="head">
+        <div data-reveal>
+          <p class="eyebrow">Client stories</p>
+          <h2 class="h2">Lodge owners who took the <em>leap.</em></h2>
+        </div>
+        <p class="head__aside" data-reveal style="--d:.1s">Real results from real clients who trusted us to bring their glamping vision to life.</p>
+      </div>
+      <div class="voices">
+        <figure class="quote voices__lead" data-reveal>
+          <div class="stars">{[0, 1, 2, 3, 4].map(() => <Icon name="star" />)}</div>
+          <p class="voices__headline">“{lead.headline}.”</p>
+          <blockquote><p>{lead.quote}</p></blockquote>
+          <figcaption><strong>{lead.name}</strong>{lead.role}</figcaption>
+        </figure>
+        <div class="voices__list">
+          {rest.map((t, i) => (
+            <figure class="quote" data-reveal style={`--d:${0.08 * (i + 1)}s`}>
+              <blockquote><p>“{t.quote}”</p></blockquote>
+              <figcaption><strong>{t.name}</strong>{t.headline}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section">
+    <div class="wrap">
+      <div class="head">
+        <div data-reveal>
+          <p class="eyebrow">FAQs</p>
+          <h2 class="h2">Common questions, <em>answered.</em></h2>
+        </div>
+        <div class="head__aside" data-reveal style="--d:.1s"><a class="arrow-link" href="/faq/">All questions <Icon name="arrow" /></a></div>
+      </div>
+      <Faq />
+    </div>
+  </section>
+
+  <!-- ENQUIRE -->
+  <section class="section section--canvas" id="enquire">
+    <div class="wrap split split--top split--wide-right">
+      <div data-reveal>
+        <p class="eyebrow">Enquire</p>
+        <h2 class="h2">Fill in the form and we’ll <em>contact you shortly.</em></h2>
+        <p class="lede" style="margin-top:1.5rem">Meanwhile, we will send you our info brochure. Prefer to talk? Call or WhatsApp us — we are happy to walk you through the options.</p>
+        <dl class="spec" style="margin-top:2.5rem">
+          <div><dt>Call / WhatsApp</dt><dd><a href={site.phoneHref}>{site.phone}</a></dd></div>
+          <div><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+          <div><dt>Workshop</dt><dd>{site.address.street}, {site.address.city}, {site.address.postalCode}</dd></div>
+        </dl>
+      </div>
+      <div class="panel" data-reveal style="--d:.1s"><EnquiryForm /></div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* Hero */
+  /* Phones and tablets: text on dark first, then the full tent photo, then the facts rail. */
+  .hero { color: var(--paper); background: var(--ink); }
+  .hero__stage { display: grid; }
+  .hero__inner { order: -1; padding-block: clamp(2.25rem, 7vw, 3.5rem) clamp(1.75rem, 5vw, 2.5rem); display: grid; gap: 1.5rem; }
+  .hero__img { position: relative; aspect-ratio: 4 / 3; overflow: hidden; }
+  .hero__img img { width: 100%; height: 100%; object-fit: cover; object-position: 30% 55%; animation: settle 2.4s var(--ease) both; }
+  .hero .eyebrow { color: var(--brass-light); margin-bottom: 1rem; }
+  .hero__h1 { color: var(--paper); font-size: clamp(2.2rem, 7.5vw, 3.4rem); line-height: 1.02; letter-spacing: -0.032em; max-width: 13em; }
+  .hero__h1 em { color: var(--brass-light); }
+  .hero__lede { color: rgba(251, 249, 244, 0.84); font-size: 1rem; line-height: 1.65; max-width: 32em; margin: 0; }
+  .hero .btn-row { margin-top: 1.5rem; }
+  /* Phones: the tent photo comes first, straight under the header, with the headline right below it. */
+  @media (max-width: 639px) {
+    .hero__inner { order: 0; padding-top: 1.75rem; gap: 1rem; }
+    .hero__h1 { font-size: clamp(2rem, 9vw, 2.6rem); }
+    .hero__lede { font-size: 0.95rem; }
+    .hero .btn-row { margin-top: 1.25rem; }
+  }
+  @media (min-width: 640px) { .hero__img { aspect-ratio: 16 / 9; } }
+
+  /* Desktop: the photo fills the stage; a short headline band runs across the top over sky and far landscape,
+     leaving the tent (lower half of the image) unobstructed. */
+  @media (min-width: 1000px) {
+    .hero__stage { position: relative; isolation: isolate; display: block; height: min(56vw, calc(100svh - 7.6rem)); min-height: 34rem; }
+    .hero__img { position: absolute; inset: 0; z-index: -2; aspect-ratio: auto; }
+    /* When the screen is shorter than the photo, crop from the bottom (grass and lily pads), not the top,
+       so the tent sits lower and clear of the headline band. */
+    .hero__img img { object-position: 50% 8%; }
+    .hero__stage::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, rgba(23,24,15,0.84) 0%, rgba(23,24,15,0.58) 20%, rgba(23,24,15,0.18) 34%, rgba(23,24,15,0) 42%); }
+    .hero__inner { grid-template-columns: minmax(0, 1fr) minmax(17rem, 23rem); gap: 1.5rem 3.5rem; align-items: start; padding-block: clamp(1.5rem, min(2.6vw, 3.6vh), 2.75rem) 0; }
+    /* Headline 40% larger than the first version (client request, 2026-11-26). */
+    .hero__h1 { font-size: clamp(3.2rem, min(5vw, 8.1vh), 5.45rem); line-height: 0.98; max-width: none; }
+    .hero__lede { font-size: 0.95rem; }
+    .hero .btn-row { margin-top: 1.1rem; }
+    .hero .btn { padding: 0.9rem 1.4rem; }
+  }
+  .hero__rail { border-top: 1px solid rgba(251, 249, 244, 0.16); background: var(--ink); }
+  .hero__facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0 auto; }
+  .hero__facts > div { padding: 1.15rem 1rem 1.15rem 0; }
+  .hero__facts dt { font-size: 0.64rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(251, 249, 244, 0.6); margin-bottom: 0.3rem; }
+  .hero__facts dd { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: clamp(1rem, 1.5vw, 1.3rem); letter-spacing: -0.01em; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+  .hero__facts small { font-family: var(--font-body); font-weight: 400; font-size: 0.78rem; color: rgba(251, 249, 244, 0.65); letter-spacing: 0; }
+  .hero__stars { display: inline-flex; gap: 2px; color: var(--brass-light); }
+  .hero__stars :global(svg) { width: 0.85rem; height: 0.85rem; }
+  @media (min-width: 860px) { .hero__facts { grid-template-columns: repeat(4, minmax(0, 1fr)); } .hero__facts > div + div { padding-left: 1.75rem; border-left: 1px dashed rgba(251, 249, 244, 0.25); } }
+  .hero__in { animation: rise 1s var(--ease) both; animation-delay: calc(0.25s + var(--i) * 0.11s); }
+  @keyframes rise { from { opacity: 0; transform: translateY(1.6rem); } }
+  @keyframes settle { from { transform: scale(1.07); } }
+
+  /* Ticker */
+  .ticker { overflow: hidden; background: var(--olive); color: var(--paper); border-block: 1px solid var(--olive-deep); }
+  .ticker__track { display: flex; width: max-content; animation: slide 46s linear infinite; }
+  .ticker span { display: inline-flex; align-items: center; padding: 1.05rem 0; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; white-space: nowrap; }
+  .ticker i { width: 5px; height: 5px; margin: 0 2.25rem; background: var(--brass-light); transform: rotate(45deg); flex: none; }
+  @keyframes slide { to { transform: translateX(-50%); } }
+
+  /* Intro */
+  .intro { display: grid; gap: clamp(2.5rem, 6vw, 5rem); }
+  .intro h2 { max-width: 19em; }
+  .intro__grid { display: grid; gap: clamp(2.5rem, 6vw, 6rem); align-items: center; }
+  .intro__photo { margin: 0; }
+  @media (min-width: 900px) { .intro__grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); } }
+
+  .also { margin-top: clamp(3rem, 5vw, 4.5rem); padding-top: 1.75rem; border-top: 1px dashed var(--line-light); display: grid; gap: 1.25rem 3rem; align-items: baseline; }
+  .also > span { font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--brass-light); }
+  .also ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.75rem 2.75rem; }
+  .also a { font-family: var(--font-display); font-weight: 600; font-size: 1.2rem; color: var(--paper); display: inline-flex; align-items: baseline; gap: 0.65rem; transition: color 0.2s; }
+  .also a small { font-family: var(--font-body); font-weight: 400; font-size: 0.74rem; color: rgba(251, 249, 244, 0.55); }
+  .also a:hover { color: var(--brass-light); }
+  @media (min-width: 900px) { .also { grid-template-columns: auto 1fr; } }
+
+  .sticky { position: static; }
+  @media (min-width: 900px) { .sticky { position: sticky; top: calc(var(--header-h) + 2.5rem); } }
+
+  /* Bento */
+  .bento { display: grid; gap: 1rem; }
+  .bento > * { min-width: 0; }
+  .bento__hero { position: relative; display: block; overflow: hidden; min-height: 26rem; background: var(--ink); color: var(--paper); }
+  .bento__hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+  .bento__hero:hover img { transform: scale(1.04); }
+  .bento__hero > div { position: absolute; left: 0; right: 0; bottom: 0; padding: 5rem 1.75rem 1.75rem; background: linear-gradient(transparent, rgba(23, 24, 15, 0.9)); }
+  .bento__hero small { font-size: 0.64rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--brass-light); font-weight: 500; }
+  .bento__hero h3 { color: var(--paper); font-size: clamp(1.5rem, 2.2vw, 2rem); margin: 0.4rem 0 0.5rem; }
+  .bento__hero p { font-size: 0.92rem; color: rgba(251, 249, 244, 0.78); margin-bottom: 1.25rem; }
+  .bento__hero .arrow-link { color: var(--paper); }
+  .bento__canvas { position: relative; overflow: hidden; min-height: 15rem; background: var(--ink); }
+  .bento__canvas img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .bento__canvas ul { position: absolute; left: 1rem; right: 1rem; bottom: 1rem; margin: 0; padding: 0.85rem 1rem; list-style: none; background: var(--paper); display: flex; flex-wrap: wrap; gap: 0.35rem 1.25rem; font-size: 0.64rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink); }
+  .bento__canvas li { display: inline-flex; align-items: center; gap: 0.55rem; }
+  .bento__canvas li::before { content: ''; width: 5px; height: 5px; background: var(--brass); transform: rotate(45deg); }
+  .bento__card { position: relative; overflow: hidden; padding: clamp(1.75rem, 3vw, 2.5rem); display: flex; flex-direction: column; }
+  .bento__card h3 { font-size: clamp(1.6rem, 2.3vw, 2.1rem); margin-bottom: 1rem; }
+  .bento__card h3 em { display: block; font-weight: 300; }
+  .bento__card > p { font-size: 0.95rem; margin-bottom: 1.5rem; }
+  .bento__card--olive { background: var(--olive); color: rgba(251, 249, 244, 0.86); }
+  .bento__card--olive h3 { color: var(--paper); }
+  .bento__card--olive h3 em { color: var(--brass-light); }
+  .bento__card--olive :global(.ticks li::before) { border-color: var(--brass-light); }
+  .bento__card--sand { background: var(--sand); }
+  .bento__card .bento__big { font-family: var(--font-display); font-weight: 300; font-size: clamp(4rem, 7vw, 6.25rem); line-height: 0.9; letter-spacing: -0.05em; color: var(--ink); margin: 0 0 1.5rem; }
+  .bento__card .bento__big small { display: block; font-family: var(--font-body); font-size: 0.7rem; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: var(--olive); margin-top: 1rem; }
+  .bento__card :global(.bento__art) { position: absolute; right: -30%; bottom: -1px; width: 130%; color: rgba(23, 24, 15, 0.16); pointer-events: none; }
+  .bento__card--sand :global(.ticks) { position: relative; z-index: 1; margin-bottom: 5rem; }
+  @media (min-width: 1000px) {
+    .bento { grid-template-columns: 1.15fr 1.15fr 0.9fr; grid-template-rows: auto auto; }
+    .bento__hero { grid-row: 1 / 3; min-height: 38rem; }
+    .bento__card--sand { grid-column: 3; grid-row: 1 / 3; }
+  }
+  @media (min-width: 640px) and (max-width: 999px) { .bento { grid-template-columns: 1fr 1fr; } .bento__hero { grid-column: 1 / -1; } .bento__canvas { grid-column: 1 / -1; min-height: 20rem; } }
+
+  /* Testimonials */
+  .voices { display: grid; gap: clamp(2.5rem, 5vw, 5rem); }
+  .voices__headline { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.7rem, 3vw, 2.6rem); line-height: 1.12; letter-spacing: -0.025em; color: var(--paper); margin-bottom: 1.5rem; max-width: 15em; }
+  .voices__lead blockquote { font-family: var(--font-body); font-weight: 300; font-size: 1.02rem; line-height: 1.8; color: rgba(251, 249, 244, 0.78); letter-spacing: 0; }
+  .voices__list { display: grid; align-content: start; }
+  .voices__list .quote { padding: 1.75rem 0; border-top: 1px dashed var(--line-light); }
+  .voices__list .quote:last-child { border-bottom: 1px dashed var(--line-light); }
+  .voices__list blockquote { font-size: 1.15rem; }
+  .voices__list figcaption { margin-top: 1rem; }
+  @media (min-width: 960px) { .voices { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); } }
+</style>

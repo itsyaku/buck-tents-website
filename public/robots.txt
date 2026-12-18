@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /prices/
+
+Sitemap: https://www.bucktents.co.za/sitemap-index.xml

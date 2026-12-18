@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import Cta from '../components/Cta.astro';
+import { tents } from '../data/tents';
+import { rand } from '../lib/photos';
+// Unlisted page (noindex, not in the navigation or sitemap) — mirrors the price list on the current site.
+// Figures were transcribed from the current price-list images and MUST be verified before launch.
+const priced = tents.filter((t) => t.price?.base);
+---
+<Base title="Safari Tent Price List" description="Indicative pricing for Buck Tents safari lodge tents." noindex>
+  <PageHero eyebrow="Price list" title="We’re delighted you’re interested <em>in our tents.</em>" lede="Indicative pricing for our standard designs. All pricing excludes VAT and is valid for three months. Definitive pricing is confirmed once your plans are complete and approved." crumbs={[{ label: 'Prices' }]} />
+  <section class="section">
+    <div class="wrap">
+      <div class="table-scroll">
+        <table class="table">
+          <thead><tr><th scope="col">Tent</th><th scope="col">Footprint</th><th scope="col" class="num">Base structure to ring beam</th><th scope="col" class="num">Roof and walls</th><th scope="col" class="num">Ceiling liner</th></tr></thead>
+          <tbody>
+            {priced.map((t) => (
+              <tr>
+                <th scope="row"><a href={`/lodge-tents/${t.slug}/`}>{t.name}</a></th>
+                <td>{t.footprint}</td>
+                <td class="num">R {rand(t.price!.base!)}</td>
+                <td class="num">R {rand(t.price!.roofWalls!)}</td>
+                <td class="num">R {rand(t.price!.liner!)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="caption">All pricing ex VAT · Valid for 3 months · Excludes decking, plumbing, electrical and delivery</p>
+      <div class="btn-row"><a class="btn" href="/contact/#enquire">Request a formal quote <Icon name="arrow" /></a></div>
+    </div>
+  </section>
+  <Cta />
+</Base>

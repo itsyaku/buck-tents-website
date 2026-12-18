@@ -1,0 +1,97 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Gallery from '../components/Gallery.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import { site } from '../data/site';
+import { photo } from '../lib/photos';
+const colours = ['Beige', 'Grey', 'Olive', 'Black', 'Charcoal', 'Rust', 'Navy'];
+---
+<Base title="Canvas Outdoor Blinds in Mossel Bay & the Garden Route" description="Custom ripstop canvas outdoor blinds for patios, braai areas, balconies and restaurant stoeps. Supplied and installed by Buck Tents in Mossel Bay and surrounding areas." image={photo('2402-007.jpg')}>
+  <PageHero
+    eyebrow="Canvas outdoor blinds"
+    title="Enjoy your stoep <em>in every season.</em>"
+    lede="Affordable, custom-made outdoor blinds that extend the usability of your braai area, lapa, patio, balcony or restaurant stoep — sun protection in summer, shelter from rain and cold in winter."
+    image="2402-007.jpg"
+    alt="Restaurant stoep enclosed with canvas outdoor blinds and clear windows"
+    crumbs={[{ label: 'Blinds' }]}
+  />
+
+  <section class="section--canvas">
+    <div class="wrap notice">
+      <p><strong>Local service.</strong> We supply and install outdoor canvas blinds in Mossel Bay and surrounding areas only — but we design and build our safari tents worldwide.</p>
+      <a class="arrow-link" href="#blinds-quote">Request a blinds quote</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div data-reveal>
+        <p class="eyebrow">Made to measure</p>
+        <h2 class="h2">Custom-designed for <em>your space.</em></h2>
+        <p style="margin-top:1.5rem">Each outdoor blind is custom-designed and crafted to your specifications, ensuring a consistent and pleasing appearance.</p>
+        <p>We use mesh or 400 micron UV clear PVC for the windows, which gives you the freedom to pull up the whole blind or simply roll up the canvas in front of the window.</p>
+        <p>With the rope and pulley operating system, the blinds can be raised and lowered very quickly with minimal effort. The rope is tied off, leaving the blind at any desired position.</p>
+      </div>
+      <div class="media ratio-4x3 marks" data-reveal style="--d:.1s;overflow:visible"><Image src={photo('2402-001.jpeg')} alt="Lounge deck enclosed with roll-up canvas blinds" widths={[500, 960]} sizes="(min-width: 900px) 46vw, 92vw" /></div>
+    </div>
+  </section>
+
+  <section class="section section--canvas">
+    <div class="wrap">
+      <div class="head">
+        <div data-reveal><p class="eyebrow">Materials</p><h2 class="h2">Mildew and rot resistant, UV treated and <em>waterproof.</em></h2></div>
+        <p class="head__aside" data-reveal style="--d:.1s">We use ripstop canvas — also called ripblock — a polyester fabric treated with acrylic, with a unique weave that enhances abrasion resistance and prevents tears.</p>
+      </div>
+      <Gallery items={[
+        { src: '2402-rip.jpg', alt: 'Water beading on waterproof ripstop canvas' },
+        { src: '2402-pully.jpg', alt: 'Rope and pulley system for raising outdoor blinds' },
+        { src: '2402-mesh-close.jpg', alt: 'Close-up of mesh and clear PVC window material' },
+      ]} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split split--top">
+      <div data-reveal>
+        <p class="eyebrow">Your bespoke options</p>
+        <h2 class="h2">Choose the details.</h2>
+        <ul class="ticks" style="margin-top:2rem">
+          <li>Canvas colour — {colours.join(', ')}</li>
+          <li>Window size</li>
+          <li>Mesh or see-through PVC window</li>
+          <li>Zipper doors</li>
+          <li>Doggy door flaps</li>
+        </ul>
+        <h3 class="h4" style="margin-top:2.5rem">Easy to clean</h3>
+        <p style="margin-top:.75rem">To clean ripstop canvas, simply hose it down. Avoid soap or scrubbing, which can strip away the waterproof coating; for a gentle clean, sweep softly with a broom. Clear PVC windows should be cleaned regularly — this prolongs their lifespan and prevents dust from scratching them.</p>
+      </div>
+      <figure class="marks" data-reveal style="--d:.1s;margin:0">
+        <div class="media"><Image src={photo('2402-colours-names.jpg')} alt="Canvas blind colour swatches: olive, grey, beige, black, navy and bottle green" widths={[500, 1100]} sizes="(min-width: 900px) 46vw, 92vw" /></div>
+        <figcaption class="caption">Canvas colour range</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section section--canvas" id="blinds-quote">
+    <div class="wrap split split--top split--wide-right">
+      <div data-reveal>
+        <p class="eyebrow">Blinds quote</p>
+        <h2 class="h2">Tell us about <em>your stoep.</em></h2>
+        <p class="lede" style="margin-top:1.5rem">Send rough measurements and a photo if you have one, and we will come back with a quote.</p>
+        <dl class="spec" style="margin-top:2.5rem">
+          <div><dt>Call / WhatsApp</dt><dd><a href={site.phoneHref}>{site.phone}</a></dd></div>
+          <div><dt>Service area</dt><dd>Mossel Bay and surrounding areas</dd></div>
+        </dl>
+      </div>
+      <div class="panel" data-reveal style="--d:.1s"><EnquiryForm variant="blinds" id="blinds-form" /></div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .notice { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 3rem; padding-block: 1.5rem; }
+  .notice p { margin: 0; max-width: 52rem; font-size: 0.95rem; }
+  .notice strong { font-family: var(--font-display); font-weight: 600; color: var(--ink); margin-right: 0.4rem; }
+</style>

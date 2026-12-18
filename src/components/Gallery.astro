@@ -1,0 +1,21 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { photo } from '../lib/photos';
+interface Item { src: string; alt: string; tag?: string }
+interface Props { items: Item[]; cols?: 3 | 4 }
+const { items, cols = 3 } = Astro.props;
+const prepared = await Promise.all(
+  items.map(async (it) => {
+    const meta = photo(it.src);
+    const full = await getImage({ src: meta, width: Math.min(meta.width, 2000), format: 'webp', quality: 82 });
+    return { ...it, meta, full: full.src };
+  })
+);
+---
+<div class:list={['gallery', { 'gallery--4': cols === 4 }]} data-gallery>
+  {prepared.map((it) => (
+    <button type="button" data-full={it.full} data-alt={it.alt} data-tag={it.tag} aria-label={`View larger: ${it.alt}`}>
+      <Image src={it.meta} alt={it.alt} widths={[400, 700, 1000]} sizes="(min-width: 1200px) 30vw, (min-width: 760px) 33vw, 50vw" loading="lazy" />
+    </button>
+  ))}
+</div>

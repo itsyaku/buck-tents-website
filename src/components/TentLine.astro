@@ -1,0 +1,30 @@
+---
+// Elevation-style line drawing of a safari lodge tent (double roof, ring beam, deck on stilts).
+// Used as the site's recurring graphic motif. Colour comes from `currentColor`.
+interface Props { class?: string }
+const { class: cls } = Astro.props;
+---
+<svg class={cls} viewBox="0 0 900 300" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke" aria-hidden="true">
+  <!-- fly sheet -->
+  <path d="M40 132 L210 96 L330 34 L570 34 L690 96 L860 132" />
+  <!-- inner roof -->
+  <path d="M96 138 L232 108 L340 52 L560 52 L668 108 L804 138" />
+  <path d="M330 34 L340 52 M570 34 L560 52" />
+  <!-- ring beam -->
+  <path d="M120 142 H780" />
+  <!-- walls and posts -->
+  <path d="M150 142 V228 M270 142 V228 M450 142 V228 M630 142 V228 M750 142 V228" />
+  <!-- windows -->
+  <rect x="172" y="162" width="76" height="46" /><rect x="298" y="162" width="124" height="46" /><rect x="478" y="162" width="124" height="46" /><rect x="652" y="162" width="76" height="46" />
+  <path d="M172 185 H248 M298 185 H422 M478 185 H602 M652 185 H728" stroke-dasharray="3 5" />
+  <!-- deck -->
+  <path d="M70 228 H830 M70 238 H830" />
+  <path d="M110 238 V288 M250 238 V288 M450 238 V288 M650 238 V288 M790 238 V288" />
+  <path d="M110 288 L250 238 M650 238 L790 288" stroke-dasharray="3 5" />
+  <!-- balustrade -->
+  <path d="M70 228 V198 H150 M830 228 V198 H750" />
+  <!-- ground -->
+  <path d="M0 288 H900" stroke-dasharray="6 6" />
+  <!-- dimension line -->
+  <path d="M150 14 H750 M150 8 V20 M750 8 V20" stroke-dasharray="2 4" />
+</svg>

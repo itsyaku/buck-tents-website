@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import TentLine from '../components/TentLine.astro';
+---
+<Base title="Page not found" noindex>
+  <section class="section section--dark lost">
+    <TentLine class="lost__art" />
+    <div class="wrap">
+      <p class="eyebrow">Error 404</p>
+      <h1 class="h-display">This trail <em>ends here.</em></h1>
+      <p class="lede" style="margin-top:1.5rem">The page you are looking for has moved or no longer exists. Let’s get you back to camp.</p>
+      <div class="btn-row">
+        <a class="btn btn--light" href="/">Back to home <Icon name="arrow" /></a>
+        <a class="btn btn--ghost-light" href="/lodge-tents/">Explore the tents</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .lost { position: relative; overflow: hidden; min-height: 70vh; display: grid; align-items: center; }
+  .lost :global(.lost__art) { position: absolute; right: -5%; bottom: -1px; width: min(60rem, 85%); color: rgba(251, 249, 244, 0.08); }
+  .lost .wrap { position: relative; }
+</style>

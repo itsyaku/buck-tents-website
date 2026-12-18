@@ -1,0 +1,221 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import TentCard from '../../components/TentCard.astro';
+import Video from '../../components/Video.astro';
+import Gallery from '../../components/Gallery.astro';
+import EnquiryForm from '../../components/EnquiryForm.astro';
+import { site } from '../../data/site';
+import { tents, groups, materials, type Tent } from '../../data/tents';
+import { photo, rand } from '../../lib/photos';
+
+export function getStaticPaths() {
+  return tents.map((tent) => ({ params: { slug: tent.slug }, props: { tent } }));
+}
+const { tent } = Astro.props as { tent: Tent };
+
+const plans = await Promise.all(
+  tent.plans.map(async (p) => {
+    const meta = photo(p.src);
+    const full = await getImage({ src: meta, width: Math.min(meta.width, 2200), format: 'webp', quality: 85 });
+    return { ...p, meta, full: full.src };
+  })
+);
+const related = [...tents.filter((t) => t.group === tent.group && t.slug !== tent.slug), ...tents.filter((t) => t.group !== tent.group)].slice(0, 3);
+const facts = [
+  { label: 'Footprint', value: tent.footprint },
+  tent.capacity && { label: 'Sleeps', value: tent.capacity },
+  tent.idealUse && { label: 'Ideal for', value: tent.idealUse },
+  tent.setup && { label: 'On-site setup', value: tent.setup },
+].filter(Boolean) as { label: string; value: string }[];
+
+const heroImg = await getImage({ src: photo(tent.hero), width: 1200, format: 'jpg' });
+const url = `${site.url}/lodge-tents/${tent.slug}/`;
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: tent.fullName,
+    description: tent.summary,
+    category: 'Safari lodge tent',
+    image: new URL(heroImg.src, site.url).href,
+    url,
+    brand: { '@type': 'Brand', name: site.name },
+    manufacturer: { '@id': `${site.url}/#organization` },
+    additionalProperty: tent.dims.map((d) => ({ '@type': 'PropertyValue', name: d.label, value: d.value })),
+    ...(tent.price?.flat ? { offers: { '@type': 'Offer', price: tent.price.flat, priceCurrency: 'ZAR', availability: 'https://schema.org/InStock', url } } : {}),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: site.url },
+      { '@type': 'ListItem', position: 2, name: 'Our tents', item: `${site.url}/lodge-tents/` },
+      { '@type': 'ListItem', position: 3, name: tent.fullName, item: url },
+    ],
+  },
+];
+---
+<Base title={`${tent.fullName} — ${tent.footprint} | Buck Tents`} description={`${tent.summary} ${tent.footprint}${tent.capacity ? `, ${tent.capacity.toLowerCase()}` : ''}. Handcrafted by Buck Tents in South Africa.`} image={photo(tent.hero)} schema={schema}>
+  <PageHero
+    eyebrow={groups[tent.group].label}
+    title={tent.fullName}
+    lede={tent.tagline}
+    image={tent.hero}
+    alt={tent.heroAlt}
+    crumbs={[{ label: 'Our tents', href: '/lodge-tents/' }, { label: tent.name }]}
+  />
+
+  <section class="section--canvas">
+    <dl class="wrap facts">{facts.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl>
+  </section>
+
+  <!-- OVERVIEW -->
+  <section class="section">
+    <div class="wrap overview">
+      <div class="prose" data-reveal>
+        <p class="eyebrow">Description</p>
+        <p class="lede" style="margin-bottom:2rem">{tent.summary}</p>
+        {tent.body.map((b) => (
+          <>
+            {b.heading && <h2>{b.heading}</h2>}
+            {b.paragraphs?.map((p) => <p>{p}</p>)}
+            {b.bullets && <ul>{b.bullets.map((x) => <li>{x}</li>)}</ul>}
+          </>
+        ))}
+      </div>
+      <aside class="aside" data-reveal style="--d:.1s">
+        <div class="aside__card">
+          <p class="eyebrow">Specifications</p>
+          <dl class="spec">{tent.dims.map((d) => <div><dt>{d.label}</dt><dd>{d.value}</dd></div>)}</dl>
+          {tent.setup && <p class="aside__note">Setup of {tent.setup} excludes decking, plumbing and electrical work.</p>}
+          {tent.price?.flat && (
+            <p class="aside__price"><small>Price</small>R {rand(tent.price.flat)}<span>{tent.price.note}</span></p>
+          )}
+          <a class="btn" href="#enquire" style="width:100%">{tent.price?.flat ? `Order the ${tent.name}` : `Request ${tent.name} pricing`} <Icon name="arrow" /></a>
+          <a class="btn btn--ghost" href={site.whatsapp} target="_blank" rel="noopener" style="width:100%;margin-top:.6rem">WhatsApp us</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- PLANS -->
+  {plans.length > 0 && (
+    <section class="section section--canvas" id="plans">
+      <div class="wrap">
+        <div class="head">
+          <div data-reveal><p class="eyebrow">Plans & drawings</p><h2 class="h2">Lay it out <em>your way.</em></h2></div>
+          <p class="head__aside" data-reveal style="--d:.1s">These layouts are suggestions. Room divisions, bathrooms, doors and deck extensions are drawn up around your site and your guests.</p>
+        </div>
+        <div class:list={['plans', `plans--${Math.min(plans.length, 4)}`]} data-gallery>
+          {plans.map((p, i) => (
+            <figure class="plan marks" data-reveal style={`--d:${i * 0.08}s`}>
+              <button type="button" data-full={p.full} data-alt={p.alt} aria-label={`View larger: ${p.alt}`}>
+                <Image src={p.meta} alt={p.alt} widths={[500, 900, 1300]} sizes="(min-width: 900px) 30vw, 92vw" />
+              </button>
+              <figcaption class="caption"><span>{String(i + 1).padStart(2, '0')}</span>{p.alt}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- GALLERY -->
+  <section class="section" id="gallery">
+    <div class="wrap">
+      <div class="head head--solo" data-reveal><div><p class="eyebrow">Gallery</p><h2 class="h2">The {tent.name}, <em>inside and out.</em></h2></div></div>
+      <Gallery items={tent.gallery} />
+      {tent.video && (
+        <div class="marks" style="margin-top:clamp(2.5rem,5vw,4rem)" data-reveal>
+          <Video id={tent.video.id} title={tent.video.title} poster={tent.video.poster} label={`Watch the ${tent.name}`} note="Opens here · YouTube" />
+        </div>
+      )}
+    </div>
+  </section>
+
+  <!-- SPECS -->
+  <section class="section section--dark" id="specifications">
+    <div class="wrap split split--top split--wide-right">
+      <div data-reveal>
+        <p class="eyebrow">{tent.specs ? 'Materials & specifications' : 'Built to endure'}</p>
+        <h2 class="h2">{tent.specs ? <>What the {tent.name} is <em>made of.</em></> : <>Canvas architecture with a <em>30+ year lifespan.</em></>}</h2>
+        {!tent.specs && <p style="margin-top:1.5rem">Every Buck Tents lodge structure shares the same engineering: a pole-structured double roof of 500gsm ripstop canvas under a 93% UV-block shade net, galvanised steel, stainless fasteners and CCA-treated timber.</p>}
+        {!tent.specs && <div class="btn-row"><a class="btn btn--ghost-light" href="/lodge-tents/#specifications">Full technical specifications <Icon name="arrow" /></a></div>}
+      </div>
+      {tent.specs ? (
+        <dl class="spec spec--long" data-reveal style="--d:.1s">{tent.specs.map((s) => <div><dt>{s.label}</dt><dd>{s.value}</dd></div>)}</dl>
+      ) : (
+        <ul class="mats" data-reveal style="--d:.1s">{materials.map((m) => <li><Icon name={m.key} />{m.label}</li>)}</ul>
+      )}
+    </div>
+  </section>
+
+  <!-- HOT TUB -->
+  {tent.hotTubNote && (
+    <section class="section section--tight">
+      <div class="wrap split">
+        <div class="media ratio-21x9" data-reveal><Image src={photo('2412-glamping-safari-tents-hot-tubs-6.webp')} alt="Wood-fired hot tub on a deck at dusk" widths={[600, 1100, 1639]} sizes="(min-width: 900px) 46vw, 92vw" /></div>
+        <div data-reveal style="--d:.1s">
+          <p class="eyebrow">Add-on</p>
+          <h2 class="h3">{tent.hotTubNote}</h2>
+          <div class="btn-row"><a class="arrow-link" href="/lodge-tents/hot-tubs/">Wood-fired hot tubs <Icon name="arrow" /></a></div>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- ENQUIRE -->
+  <section class="section section--canvas" id="enquire">
+    <div class="wrap split split--top split--wide-right">
+      <div data-reveal>
+        <p class="eyebrow">Enquire</p>
+        <h2 class="h2">Ask about the <em>{tent.name}.</em></h2>
+        <p class="lede" style="margin-top:1.5rem">Tell us about your site and we will send our info brochure and price list, then follow up personally.</p>
+        <dl class="spec" style="margin-top:2.5rem">
+          <div><dt>Call / WhatsApp</dt><dd><a href={site.phoneHref}>{site.phone}</a></dd></div>
+          <div><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+        </dl>
+      </div>
+      <div class="panel" data-reveal style="--d:.1s"><EnquiryForm tent={tent.name} /></div>
+    </div>
+  </section>
+
+  <!-- RELATED -->
+  <section class="section">
+    <div class="wrap">
+      <div class="head">
+        <div data-reveal><p class="eyebrow">Keep exploring</p><h2 class="h2">You might also like.</h2></div>
+        <div class="head__aside" data-reveal><a class="arrow-link" href="/lodge-tents/">All tents <Icon name="arrow" /></a></div>
+      </div>
+      <div class="tent-grid">{related.map((t, i) => <TentCard tent={t} delay={i * 0.08} />)}</div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .overview { display: grid; gap: clamp(2.5rem, 6vw, 6rem); align-items: start; }
+  @media (min-width: 960px) { .overview { grid-template-columns: minmax(0, 1.35fr) minmax(19rem, 0.85fr); } .aside { position: sticky; top: calc(var(--header-h) + 2rem); } }
+  .aside__card { border: 1px solid var(--line-strong); padding: clamp(1.5rem, 3vw, 2.25rem); background: var(--paper); }
+  .aside__card .spec { margin-bottom: 1.5rem; }
+  .aside__note { font-size: 0.8rem; color: var(--muted); margin-bottom: 1.5rem; }
+  .aside__price { font-family: var(--font-display); font-weight: 600; font-size: 2.4rem; letter-spacing: -0.03em; color: var(--ink); line-height: 1; margin-bottom: 1.5rem; }
+  .aside__price small { display: block; font-family: var(--font-body); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.6rem; }
+  .aside__price span { display: block; font-family: var(--font-body); font-weight: 400; font-size: 0.8rem; letter-spacing: 0; color: var(--muted); margin-top: 0.6rem; }
+
+  .plans { display: grid; gap: 2.5rem 2rem; align-items: start; }
+  @media (min-width: 760px) { .plans--2, .plans--4 { grid-template-columns: repeat(2, 1fr); } .plans--3 { grid-template-columns: repeat(3, 1fr); } .plans--1 { max-width: 46rem; } }
+  @media (min-width: 1200px) { .plans--4 { grid-template-columns: repeat(4, 1fr); } }
+  .plan { margin: 0; }
+  .plan button { display: block; width: 100%; padding: clamp(0.75rem, 2vw, 1.5rem); background: #fff; border: 1px solid var(--line); cursor: zoom-in; }
+  .plan img { width: 100%; max-height: 30rem; object-fit: contain; transition: transform 0.6s var(--ease); }
+  .plan button:hover img { transform: scale(1.02); }
+  .plan .caption { display: flex; gap: 0.9rem; }
+  .plan .caption span { color: var(--brass); }
+
+  .mats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--line-light); }
+  .mats li { display: flex; align-items: center; gap: 1rem; padding: 1.25rem 0; border-bottom: 1px dashed var(--line-light); font-family: var(--font-display); font-weight: 600; color: var(--paper); }
+  .mats :global(svg) { width: 1.6rem; height: 1.6rem; color: var(--brass-light); flex: none; }
+</style>

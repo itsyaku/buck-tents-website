@@ -1,0 +1,229 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import TentCard from '../../components/TentCard.astro';
+import Video from '../../components/Video.astro';
+import Gallery from '../../components/Gallery.astro';
+import Cta from '../../components/Cta.astro';
+import { site } from '../../data/site';
+import { tents, groups, materials, techSpecs, process, type TentGroup } from '../../data/tents';
+import { photo } from '../../lib/photos';
+
+const order: TentGroup[] = ['suite', 'family', 'venue', 'compact'];
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Buck Tents safari lodge tent range',
+  itemListElement: tents.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.fullName, url: `${site.url}/lodge-tents/${t.slug}/` })),
+};
+---
+<Base
+  title="Safari Lodge Tents: Sizes, Layouts & Specifications"
+  description="Compare all ten Buck Tents safari lodge tents — sizes, layouts, capacity and setup time — plus canvas specifications, customisation options and turnkey installation."
+  image={photo('2602-outeniqua-spa.webp')}
+  schema={schema}
+>
+  <PageHero
+    eyebrow="Our tents"
+    title="Safari lodge tents for luxury and private resorts <em>worldwide.</em>"
+    lede="We design, engineer, supply and assemble. Every structure owes its durability to exceptional design, carefully selected materials and an unwavering commitment to craftsmanship."
+    image="2602-outeniqua-spa.webp"
+    alt="Cluster of Buck Tents safari lodge tents in an arid landscape"
+    crumbs={[{ label: 'Our tents' }]}
+  />
+
+  <section class="section--canvas">
+    <dl class="wrap facts">
+      <div><dt>The range</dt><dd>10 proven designs</dd></div>
+      <div><dt>Canvas</dt><dd>500gsm ripstop</dd></div>
+      <div><dt>Expected lifespan</dt><dd>30+ years</dd></div>
+      <div><dt>On-site assembly</dt><dd>2 – 4 days</dd></div>
+    </dl>
+  </section>
+
+  <!-- RANGE -->
+  <section class="section" id="range">
+    <div class="wrap">
+      <div class="head">
+        <div data-reveal>
+          <p class="eyebrow">Explore our tent options</p>
+          <h2 class="h2">Find the structure that <em>fits your site.</em></h2>
+        </div>
+        <div class="chips head__aside" role="group" aria-label="Filter tents by type" data-filter>
+          <button type="button" aria-pressed="true" data-group="all">All</button>
+          {order.map((g) => <button type="button" aria-pressed="false" data-group={g}>{groups[g].label}</button>)}
+        </div>
+      </div>
+      <div class="tent-grid" data-filter-target>
+        {tents.map((t, i) => <TentCard tent={t} delay={(i % 3) * 0.07} eager={i < 3} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPARE -->
+  <section class="section section--canvas" id="compare">
+    <div class="wrap">
+      <div class="head head--solo" data-reveal>
+        <div>
+          <p class="eyebrow">Side by side</p>
+          <h2 class="h2">Compare the range.</h2>
+          <p style="margin-top:1rem">Every size below is a starting point. Lengths, room divisions, doors and decks can all be tailored to your site.</p>
+        </div>
+      </div>
+      <div class="table-scroll" data-reveal>
+        <table class="table">
+          <thead><tr><th scope="col">Tent</th><th scope="col">Footprint</th><th scope="col">Layout</th><th scope="col">Sleeps</th><th scope="col">Ideal for</th><th scope="col">On-site setup</th></tr></thead>
+          <tbody>
+            {tents.map((t) => (
+              <tr>
+                <th scope="row"><a href={`/lodge-tents/${t.slug}/`}>{t.name}</a></th>
+                <td>{t.footprint}</td>
+                <td>{t.dims.slice(1, 4).map((d) => d.label).join(' · ') || t.dims[0].label}</td>
+                <td>{t.capacity ?? '—'}</td>
+                <td>{t.idealUse ?? '—'}</td>
+                <td>{t.setup ?? 'On request'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="caption">Setup times exclude decking, plumbing and electrical work.</p>
+    </div>
+  </section>
+
+  <!-- VISION -->
+  <section class="section">
+    <div class="wrap split split--wide-left">
+      <div class="marks" data-reveal>
+        <Video id={site.videos.tentsOverview} title="Buck Tents safari lodge tents" poster="2603-roof.webp" label="Watch the overview" note="Opens here · YouTube" />
+      </div>
+      <div data-reveal style="--d:.1s">
+        <p class="eyebrow">Your vision</p>
+        <h2 class="h2">Bespoke design, from the first sketch to the <em>final stitch.</em></h2>
+        <p style="margin-top:1.5rem">We have mastered the art of bespoke design, tailoring each structure to the unique vision of boutique resorts, elite Airbnb projects and forward-thinking glamping destinations.</p>
+        <p>Our tents are built not only to withstand the elements but to elevate the senses, blending seamlessly with their surroundings while providing an unparalleled level of comfort.</p>
+        <div class="btn-row"><a class="btn" href="/contact/#enquire">Start your design <Icon name="arrow" /></a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUALITY -->
+  <section class="section section--canvas" id="quality">
+    <div class="wrap">
+      <div class="split split--top">
+        <div data-reveal>
+          <p class="eyebrow">Quality assured</p>
+          <h2 class="h2">More than 30 years’ experience in <em>tent building.</em></h2>
+          <p class="lede" style="margin-top:1.5rem">Our focus is on manufacturing products with exceptional resilience — able to endure wear, pressure, the test of time and varying weather conditions.</p>
+        </div>
+        <div class="prose" data-reveal style="--d:.1s">
+          <p>The pole-structured roof is covered with thick, durable 500gsm ripstop canvas. Above it sits a 93% UV-block shade net, which keeps the inside cool during the day and warm at night.</p>
+          <p>Canvas soft walling is stretched between poles and fastened with galvanised flat bar, so it is not subject to the whims of the wind and creates a feeling of neatness and space.</p>
+          <p>This construction makes maintenance easy and inexpensive — replace only the areas where damage has occurred over time. You can also add or remove panels as needed to create new configurations.</p>
+          <p>Inside closures on the windows give degrees of openness and privacy without losing daylight, and soft wall canvas divides the units into bathrooms and rooms.</p>
+        </div>
+      </div>
+      <ul class="props" style="margin-top:clamp(3rem,6vw,5rem)" data-reveal>
+        {materials.map((m) => <li><Icon name={m.key} />{m.label}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- SPECS -->
+  <section class="section section--dark" id="specifications">
+    <div class="wrap split split--top split--wide-right">
+      <div data-reveal>
+        <p class="eyebrow">Technical specifications</p>
+        <h2 class="h2">Every component chosen for <em>decades of use.</em></h2>
+        <p style="margin-top:1.5rem">To stay in step with the quality of the canvas and shade net, the poles, detachable fasteners and steel all come from the highest quality raw materials. We want you to have many years of enjoyment from these permanent outdoor structures.</p>
+        <div class="build">
+          {['2311-00aa-ckhva9b.jpeg', '2311-00bb-7vlrgkw.jpeg', '2311-00aa-dcw9kat.jpeg'].map((s, i) => (
+            <div class="media ratio-3x2"><Image src={photo(s)} alt={`Buck Tents team assembling a lodge tent on site, stage ${i + 1}`} widths={[400, 800]} sizes="(min-width: 900px) 14vw, 30vw" /></div>
+          ))}
+        </div>
+      </div>
+      <dl class="spec spec--long" data-reveal style="--d:.1s">
+        {techSpecs.map((s) => <div><dt>{s.label}</dt><dd>{s.value}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  <!-- PERSONALISE -->
+  <section class="section" id="personalise">
+    <div class="wrap">
+      <div class="split">
+        <div data-reveal>
+          <p class="eyebrow">Personalise your tent</p>
+          <h2 class="h2">Doors, windows, colour and flooring — <em>your call.</em></h2>
+          <p style="margin-top:1.5rem">A range of door and window configurations is available: fitted hinged doors, sliding doors, stacking doors, top-hung windows with fixed glass panels and aluminium frames, or canvas zip doors and windows. You also choose your canvas colour and the flooring for the interior.</p>
+          <ul class="ticks" style="margin-top:1.5rem">
+            <li>Canvas in Howard Green, Sand Block-Out, Olive or two-tone</li>
+            <li>Shade net in Forest Green, Black or Charcoal</li>
+            <li>Glass, aluminium or canvas-and-mesh openings</li>
+          </ul>
+        </div>
+        <figure class="marks" data-reveal style="--d:.1s;margin:0">
+          <div class="media"><Image src={photo('2504-choices.webp')} alt="Buck Tents canvas colour swatches and material close-ups" widths={[600, 1100]} sizes="(min-width: 900px) 46vw, 92vw" /></div>
+          <figcaption class="caption">Canvas colour range and weave detail</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- TURNKEY -->
+  <section class="section section--canvas" id="turnkey">
+    <div class="wrap">
+      <div class="split split--flip">
+        <div data-reveal>
+          <p class="eyebrow">Turnkey solutions</p>
+          <h2 class="h2">When all is done, you only need to <em>turn the key.</em></h2>
+          <p style="margin-top:1.5rem">For the completion of a project, our team of contractors enables us to deliver a finished product: deck, doors, electricity, plumbing, and whatever else you may desire in terms of furnishing, air conditioning and the like.</p>
+          <p>You don’t have to find the contractors to finish the project — we do it for you. The options for decorating your tent are limitless, and we can offer recommendations tailored to your preferences.</p>
+          <div class="btn-row"><a class="btn" href="/contact/#enquire">Ask about turnkey <Icon name="arrow" /></a><a class="btn btn--ghost" href="/lodge-tents/hot-tubs/">Add a hot tub</a></div>
+        </div>
+        <div class="media ratio-4x3" data-reveal style="--d:.1s"><Image src={photo('2411-glamping-safari-tents-t14.webp')} alt="Furnished Buck Tents lodge suite with fireplace and mountain view" widths={[600, 1000, 1385]} sizes="(min-width: 900px) 46vw, 92vw" /></div>
+      </div>
+      <div style="margin-top:clamp(3rem,6vw,5rem)" data-reveal>
+        <Gallery cols={4} items={[
+          { src: '2411-glamping-safari-tents-t13.webp', alt: 'Lounge interior under a Buck Tents canvas roof' },
+          { src: '2603-sample-web.webp', alt: 'Interior sample board with finishes and furnishings' },
+          { src: '2411-glamping-safari-tents-t12.webp', alt: 'Kitchen and dining interior in a lodge tent' },
+          { src: '2411-safari-glamping-tent-bathroom.webp', alt: 'Lodge tent bathroom with freestanding bath' },
+          { src: '2504-interior-buck-tents.webp', alt: 'Lodge reception lounge under canvas' },
+          { src: '2601-buck-tents-colonial.webp', alt: 'Colonial-style lodge tent lounge with stone fireplace' },
+          { src: '2603-montagu-buck-tents-a3.webp', alt: 'Bedroom with freestanding bath in a Montagu tent' },
+          { src: '2602-kitchen.webp', alt: 'Timber kitchenette in a Robertson tent' },
+        ]} />
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="section" id="process">
+    <div class="wrap">
+      <div class="head">
+        <div data-reveal><p class="eyebrow">The process</p><h2 class="h2">Sketch to stunning in <em>six phases.</em></h2></div>
+        <p class="head__aside" data-reveal style="--d:.1s">Refined across 200+ projects, and designed to keep you clear and confident at every stage.</p>
+      </div>
+      <ol class="steps">{process.map((s, i) => <li data-reveal style={`--d:${(i % 2) * 0.08}s`}><h3>{s.title}</h3><p>{s.text}</p></li>)}</ol>
+    </div>
+  </section>
+
+  <Cta />
+</Base>
+
+<style>
+  .build { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; margin-top: 2.5rem; }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-filter]').forEach((bar) => {
+    const cards = document.querySelectorAll<HTMLElement>('[data-filter-target] [data-group]');
+    bar.querySelectorAll<HTMLButtonElement>('button').forEach((btn) => btn.addEventListener('click', () => {
+      bar.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      cards.forEach((c) => { c.hidden = btn.dataset.group !== 'all' && c.dataset.group !== btn.dataset.group; c.classList.add('is-in'); });
+    }));
+  });
+</script>

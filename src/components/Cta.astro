@@ -1,0 +1,27 @@
+---
+import Icon from './Icon.astro';
+import TentLine from './TentLine.astro';
+import { site } from '../data/site';
+interface Props { eyebrow?: string; title?: string; text?: string; href?: string; label?: string }
+const {
+  eyebrow = 'Start your project',
+  title = 'Tell us about your land. <em>We will show you what is possible.</em>',
+  text = 'Share a few details and we will send our info brochure and price list, then follow up personally.',
+  href = '/contact/#enquire',
+  label = 'Request a quote',
+} = Astro.props;
+---
+<section class="section section--dark cta">
+  <TentLine class="cta__art" />
+  <div class="wrap cta__inner">
+    <div data-reveal>
+      <p class="eyebrow">{eyebrow}</p>
+      <h2 class="h1" set:html={title} />
+      <p class="lede" style="margin-top:1.5rem">{text}</p>
+    </div>
+    <div class="btn-row" data-reveal style="--d:.15s;margin:0">
+      <a class="btn btn--light" href={href}>{label} <Icon name="arrow" /></a>
+      <a class="btn btn--ghost-light" href={site.whatsapp} target="_blank" rel="noopener">WhatsApp us</a>
+    </div>
+  </div>
+</section>

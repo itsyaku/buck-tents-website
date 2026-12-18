@@ -1,0 +1,45 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Cta from '../components/Cta.astro';
+import { glampingReasons } from '../data/content';
+import { photo } from '../lib/photos';
+---
+<Base title="Why Glamping? Eight Reasons to Add Safari Tents to Your Property" description="Eight compelling reasons to enter the glamping market: a fast-growing hospitality sector, long-lasting assets, broad guest appeal, low environmental impact and easy marketing." image={photo('2509-buck-tents-remote-lodge.webp')}>
+  <PageHero
+    eyebrow="Why glamping"
+    title="Eight compelling reasons to venture into the world of <em>glamping.</em>"
+    lede="Today’s travellers want a bespoke, once-in-a-lifetime experience. Glamping offers the harmony of nature’s beauty and modern comfort that traditional hotels can’t match."
+    image="2509-buck-tents-remote-lodge.webp"
+    alt="Remote lodge tent on a forested ridge in the mist"
+    crumbs={[{ label: 'Why glamping' }]}
+  />
+  <section class="section">
+    <div class="wrap">
+      <ol class="reasons">
+        {glampingReasons.map((r, i) => <li data-reveal style={`--d:${(i % 2) * 0.08}s`}><h2 class="h3">{r.title}</h2><p>{r.text}</p></li>)}
+      </ol>
+    </div>
+  </section>
+  <section class="section section--canvas">
+    <div class="wrap split">
+      <div class="media ratio-4x3" data-reveal><Image src={photo('2610-gods-window.webp')} alt="Lodge tent with a deck perched above a canyon at sunrise" widths={[600, 1097]} sizes="(min-width: 900px) 46vw, 92vw" /></div>
+      <div data-reveal style="--d:.1s">
+        <p class="eyebrow">Our tents are gateways</p>
+        <h2 class="h2">We don’t build tents. <em>We build destinations.</em></h2>
+        <p style="margin-top:1.5rem">From the first stroke of a pen to the last stitch of fabric, our tents are born from a vision. We don’t just build shelters; we create sensory experiences that stand strong against the wildest elements, while blending effortlessly into breathtaking landscapes.</p>
+        <p>Every safari lodge tent we create is designed with a commitment to detail — blending functionality, durability and elegance.</p>
+      </div>
+    </div>
+  </section>
+  <Cta />
+</Base>
+
+<style>
+  .reasons { list-style: none; margin: 0; padding: 0; counter-reset: r; display: grid; border-top: 1px solid var(--line-strong); }
+  .reasons li { counter-increment: r; display: grid; grid-template-columns: 4.5rem 1fr; gap: 0.25rem 1rem; padding: 2.25rem 0; border-bottom: 1px dashed var(--line-strong); }
+  .reasons li::before { content: counter(r, decimal-leading-zero); grid-row: span 2; font-family: var(--font-display); font-weight: 300; font-size: 2.4rem; line-height: 1; color: var(--brass); letter-spacing: -0.03em; }
+  .reasons p { margin: 0.5rem 0 0; color: var(--muted); }
+  @media (min-width: 860px) { .reasons { grid-template-columns: repeat(2, 1fr); column-gap: clamp(2.5rem, 6vw, 6rem); } }
+</style>

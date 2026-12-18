@@ -69,17 +69,15 @@ const { variant = 'project', tent, id = 'enquiry-form' } = Astro.props;
 </form>
 
 <script>
-  // Tell Google Tag Manager (GTM-NLQBRVG5) about a sent enquiry. Spam caught by the honeypot is not counted.
-  //  - generate_lead: the standard GA4 lead event, for new tags.
-  //  - ninjaFormSubmission: the event the old WordPress Ninja Forms sent. The container's existing
-  //    "contact_form_submit" GA4 tag listens for it, so it keeps working without changes in Tag Manager.
+  // Tell Google Tag Manager (GTM-NLQBRVG5) about a sent enquiry with the standard GA4 lead event.
+  // Spam caught by the honeypot is not counted. In Tag Manager, "GA4 - Contact Us Form Trigger" matches
+  // generate_lead (this site) or ninjaFormSubmission (the old WordPress site) and fires contact_form_submit.
   const trackLead = (data: FormData) => {
     if (data.get('_honey')) return;
     const formType = String(data.get('_form') ?? 'enquiry');
     const w = window as unknown as { dataLayer?: unknown[] };
     w.dataLayer = w.dataLayer || [];
     w.dataLayer.push({ event: 'generate_lead', form_type: formType, form_page: String(data.get('_page') ?? location.pathname) });
-    w.dataLayer.push({ event: 'ninjaFormSubmission', NFformID: formType });
   };
 
   document.querySelectorAll<HTMLFormElement>('[data-form]').forEach((form) => {

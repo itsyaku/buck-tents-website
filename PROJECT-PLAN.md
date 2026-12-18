@@ -176,13 +176,13 @@ These came from the current site. I kept them, but they contradict each other or
 
 ### Analytics (Google Tag Manager GTM-NLQBRVG5)
 - [x] Container installed on every page (18 Dec 2026). Loads only on bucktents.co.za / www, not on the Vercel test site or localhost; add `?gtm_debug` to a test URL (Tag Assistant does this) to load it anyway
-- [x] A sent enquiry pushes `generate_lead` (with form_type and form_page) and `ninjaFormSubmission`, so the container's existing "contact_form_submit" GA4 tag keeps working
+- [x] A sent enquiry pushes `generate_lead` (with form_type and form_page). The "GA4 - Contact Us Form Trigger" matches `^(generate_lead|ninjaFormSubmission)$`, so contact_form_submit fires once per enquiry on both the new site and the old WordPress site
 - [x] Click-to-call and click-to-email tags work as before (they watch `tel:` and `mailto:` links)
-- [ ] In Tag Manager: add a Google tag for G-X0TBW2MG9N on All Pages. The container has none, so GA4 gets no page views, only the three events
+- [x] In Tag Manager: GA4 Google tag "GA4 (G-X0TBW2MG9N) Tag" fires on Initialization - All Pages (published as container version 11 on 2026-12-18; also live on the old WordPress site, which shares the container)
 - [ ] In Tag Manager: pause the Custom HTML tag that listens for Ninja Forms (it needs jQuery and throws an error on the new site) and the "book_your_design_session_form" tag (it watches for an Elementor success message that no longer exists)
-- [ ] In Tag Manager: optionally move "contact_form_submit" to the `generate_lead` event, then mark it as a key event in GA4
+- [x] In Tag Manager: "contact_form_submit" now fires on `generate_lead` as well as the old `ninjaFormSubmission` (published as container version 13 on 2026-12-18). Still to check in GA4: contact_form_submit is marked as a key event
 - [x] Cookie consent banner (18 Dec 2026): Accept all / Reject all / Customise (analytics, marketing), "Cookie settings" in the footer and on the privacy page, choice kept 12 months. Google Consent Mode v2 in basic mode: everything starts denied and Tag Manager only loads after the visitor accepts analytics or marketing, so the container's own "all granted" consent tag can't override it. Withdrawing consent deletes the _ga / _gcl cookies
-- [ ] In Tag Manager: delete the Consent Mode template tag that grants everything by default (the site now sets consent itself)
+- [x] In Tag Manager: deleted the "Consent Default Signals (Global) Tag" that granted everything by default (published as container version 12 on 2026-12-18; the site now sets consent itself)
 - [ ] Optional, stricter: with analytics on and marketing off, the Google Ads tags still send cookieless pings (no cookies are set, which is standard Consent Mode behaviour). To stop them entirely, set the Ads tags to require ad_storage consent in Tag Manager
 
 ### Phase 7 — Launch

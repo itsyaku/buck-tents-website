@@ -6,7 +6,9 @@ Tick-off list for the move from WordPress/Elementor to the new site.
 Run it locally: `npm install` then `npm run dev` → http://localhost:4321
 Production build: `npm run build`. Hosting: **Vercel** — every page is static; the one exception is the form handler (`/api/enquiry/`), which runs as a Vercel Function and sends email through **Resend**.
 
-**Test address: https://buck-tents.vercel.app** (Vercel project `buck-tents` in "yaku's projects"). Redeploy after changes with `npx vercel@67.0.0 deploy --prod`.
+**Test address: https://buck-tents.vercel.app** (Vercel project `buck-tents` in "yaku's projects").
+
+**Source: https://github.com/itsyaku/buck-tents-website** (public). The repo is connected to Vercel: every push to `main` redeploys the test address automatically, and pushes to any other branch get their own private preview link.
 - Anyone with the link can view it (opened up on 2026-11-26 so the client can review). Per-deploy preview URLs still need a Vercel login.
 - `SITE_NOINDEX=true` is set on the project, so every page carries `noindex` while it's a test copy.
 

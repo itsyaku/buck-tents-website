@@ -181,7 +181,9 @@ These came from the current site. I kept them, but they contradict each other or
 - [ ] In Tag Manager: add a Google tag for G-X0TBW2MG9N on All Pages. The container has none, so GA4 gets no page views, only the three events
 - [ ] In Tag Manager: pause the Custom HTML tag that listens for Ninja Forms (it needs jQuery and throws an error on the new site) and the "book_your_design_session_form" tag (it watches for an Elementor success message that no longer exists)
 - [ ] In Tag Manager: optionally move "contact_form_submit" to the `generate_lead` event, then mark it as a key event in GA4
-- [ ] Consent: the container grants all consent by default with no banner. Fine under POPIA, not for EU/UK visitors with Google Ads. Decide on a consent banner (Consent Mode v2)
+- [x] Cookie consent banner (18 Dec 2026): Accept all / Reject all / Customise (analytics, marketing), "Cookie settings" in the footer and on the privacy page, choice kept 12 months. Google Consent Mode v2 in basic mode: everything starts denied and Tag Manager only loads after the visitor accepts analytics or marketing, so the container's own "all granted" consent tag can't override it. Withdrawing consent deletes the _ga / _gcl cookies
+- [ ] In Tag Manager: delete the Consent Mode template tag that grants everything by default (the site now sets consent itself)
+- [ ] Optional, stricter: with analytics on and marketing off, the Google Ads tags still send cookieless pings (no cookies are set, which is standard Consent Mode behaviour). To stop them entirely, set the Ads tags to require ad_storage consent in Tag Manager
 
 ### Phase 7 — Launch
 - [ ] Final content sign-off

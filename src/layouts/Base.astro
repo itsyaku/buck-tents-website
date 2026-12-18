@@ -9,6 +9,7 @@ import { getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import CookieConsent from '../components/CookieConsent.astro';
 import Icon from '../components/Icon.astro';
 import { site } from '../data/site';
 import { tents } from '../data/tents';
@@ -105,28 +106,88 @@ const schemas = [org, ...(schema ? (Array.isArray(schema) ? schema : [schema]) :
     <link rel="alternate" type="text/plain" href="/llms.txt" title="Buck Tents summary for AI assistants" />
     {schemas.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
     <script is:inline>document.documentElement.classList.add('js');</script>
-    <!-- Google Tag Manager: live domain only (see site.gtmId) -->
+    <!--
+      Cookie consent + Google Tag Manager (Consent Mode v2, "basic" mode).
+      Everything except essential storage starts denied. Tag Manager only loads after the visitor
+      accepts analytics or marketing, and the choice is passed to Google before it loads, so nothing
+      is tracked without consent whatever the container's own consent settings say.
+      Tag Manager only runs on the live domain (or with ?gtm_debug); the banner shows everywhere.
+      The banner UI is src/components/CookieConsent.astro; it calls window.btConsent.save().
+    -->
     <script is:inline define:vars={{ gtmId: site.gtmId, liveHosts: site.liveHosts }}>
       window.dataLayer = window.dataLayer || [];
-      if (liveHosts.includes(location.hostname) || /[?&]gtm_debug/.test(location.search)) {
+      function gtag() { window.dataLayer.push(arguments); }
+      gtag('consent', 'default', {
+        ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied',
+        functionality_storage: 'granted', security_storage: 'granted', wait_for_update: 500,
+      });
+      gtag('set', 'ads_data_redaction', true);
+
+      var KEY = 'bt-consent';
+      var MAX_AGE = 365 * 24 * 60 * 60 * 1000; // ask again after 12 months
+      var live = liveHosts.indexOf(location.hostname) > -1 || /[?&]gtm_debug/.test(location.search);
+      var loaded = false;
+
+      function loadGtm() {
+        if (loaded || !live) return;
+        loaded = true;
         window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
         var s = document.createElement('script');
         s.async = true;
         s.src = 'https://www.googletagmanager.com/gtm.js?id=' + gtmId;
         document.head.appendChild(s);
       }
+      function clearCookies(prefixes) {
+        document.cookie.split(';').forEach(function (c) {
+          var name = c.split('=')[0].trim();
+          if (!prefixes.some(function (p) { return name.indexOf(p) === 0; })) return;
+          [location.hostname, '.' + location.hostname.replace(/^www\./, '')].forEach(function (d) {
+            document.cookie = name + '=; Max-Age=0; path=/; domain=' + d;
+          });
+          document.cookie = name + '=; Max-Age=0; path=/';
+        });
+      }
+      function apply(c, previous) {
+        var ads = c.marketing ? 'granted' : 'denied';
+        gtag('consent', 'update', {
+          analytics_storage: c.analytics ? 'granted' : 'denied',
+          ad_storage: ads, ad_user_data: ads, ad_personalization: ads,
+        });
+        // Withdrawn consent: remove the cookies that category set.
+        if (previous && previous.analytics && !c.analytics) clearCookies(['_ga']);
+        if (previous && previous.marketing && !c.marketing) clearCookies(['_gcl', '_gac', 'FPGCL', 'FPAU']);
+        if (c.analytics || c.marketing) loadGtm();
+      }
+
+      var saved = null;
+      try {
+        saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+        if (saved && (saved.v !== 1 || Date.now() - saved.ts > MAX_AGE)) saved = null;
+      } catch (e) { saved = null; }
+      if (saved) apply(saved);
+      else document.documentElement.classList.add('consent-ask');
+
+      window.btConsent = {
+        get: function () { return saved; },
+        save: function (choice) {
+          var previous = saved;
+          saved = { v: 1, ts: Date.now(), analytics: !!choice.analytics, marketing: !!choice.marketing };
+          try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+          document.documentElement.classList.remove('consent-ask');
+          apply(saved, previous);
+          window.dataLayer.push({ event: 'consent_update', consent_analytics: saved.analytics, consent_marketing: saved.marketing });
+        },
+      };
     </script>
   </head>
   <body>
-    {!SITE_NOINDEX && (
-      <noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${site.gtmId}`} height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
-    )}
     <a class="skip" href="#main">Skip to content</a>
     <Header />
     <main id="main">
       <slot />
     </main>
     <Footer />
+    <CookieConsent />
 
     <dialog class="lightbox" id="lightbox" aria-label="Image viewer">
       <div class="lightbox__bar">

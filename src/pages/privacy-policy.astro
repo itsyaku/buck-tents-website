@@ -17,8 +17,15 @@ import { site } from '../data/site';
       <p>When you submit an enquiry we collect the details you enter — such as your name, email address, telephone number, location and project information — so that we can respond to you, send our info brochure and price list, and prepare a quote. By using a form on this website you agree to the storage and handling of your data for this purpose.</p>
       <h3>Embedded content from other websites</h3>
       <p>Pages on this site may include embedded content such as videos and maps. Embedded content from other websites behaves in exactly the same way as if you had visited the other website. These websites may collect data about you, use cookies, embed additional third-party tracking, and monitor your interaction with that embedded content. On this site, videos and maps only load once you choose to play or open them.</p>
-      <h3>Analytics and advertising</h3>
-      <p>We use Google Analytics and Google Ads to improve our website experience and deliver relevant advertising. By using this site, you acknowledge our use of these tools for performance and advertising purposes.</p>
+      <h3 id="cookies">Cookies, analytics and advertising</h3>
+      <p>We only use non-essential cookies if you allow them. When you first visit, a banner asks for your choice, and you can change it at any time with the button below or the “Cookie settings” link at the foot of every page.</p>
+      <ul>
+        <li><strong>Essential</strong> (always on): your browser stores your cookie choice so we don’t ask again on every page. It is kept for 12 months.</li>
+        <li><strong>Analytics</strong> (optional): Google Analytics tells us which pages are visited and how, so we can improve the website. It sets cookies whose names start with <code>_ga</code>.</li>
+        <li><strong>Marketing</strong> (optional): Google Ads measures enquiries and calls that come from our adverts and can show you relevant adverts on other websites. It sets cookies whose names start with <code>_gcl</code>.</li>
+      </ul>
+      <p>If you reject a category, Google’s tags for it don’t run. If you later withdraw consent, we remove the cookies that category set on this website.</p>
+      <p><button class="btn btn--ghost" type="button" data-consent-open>Change cookie settings</button></p>
 
       <h2>Who we share your data with</h2>
       <p>We do not sell your personal information. Your details are used by Buck Tents to respond to your enquiry and are shared only with service providers who help us operate this website and our communications.</p>
@@ -32,7 +39,7 @@ import { site } from '../data/site';
       <h2>Your contact information</h2>
       <p>For any privacy request, email <a href={`mailto:${site.email}`}>{site.email}</a> or call <a href={site.phoneHref}>{site.phone}</a>.</p>
 
-      <p class="muted" style="margin-top:3rem">Last updated: June 4, 2026</p>
+      <p class="muted" style="margin-top:3rem">Last updated: December 18, 2026</p>
     </div>
   </section>
 </Base>
